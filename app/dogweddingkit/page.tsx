@@ -169,6 +169,17 @@ export default function DogWeddingKitShowcasePage() {
               available kits and see how a focused niche idea can become a
               useful, distinctive digital business.
             </p>
+            <p>
+              If you are preparing for a booking, use the{" "}
+              <a className="text-link" href="https://dogweddingkit.com/guides/dog-wedding-chaperone-pricing-and-packages#calculator">
+                free dog wedding chaperone quote calculator
+              </a>{" "}
+              to estimate what to charge, or download the{" "}
+              <a className="text-link" href="https://dogweddingkit.com/guides/dog-wedding-safety-checklist#wedding-dog-run-sheet">
+                wedding dog run sheet
+              </a>{" "}
+              to plan the handover and the day&apos;s timings.
+            </p>
             <a
               className="button primary"
               href="https://dogweddingkit.com"
