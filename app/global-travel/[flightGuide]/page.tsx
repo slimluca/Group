@@ -12,6 +12,12 @@ const base = "global-travel";
 const imagePath = (slug: string) => `/images/dog-flight-guides/${slug}.webp`;
 const detailPath = (slug: string) => imagePath(`${slug}-detail`);
 const relatedSlugs: Record<string, string[]> = {
+  "taking-a-dog-to-spain-from-uk": ["taking-a-dog-to-france-from-uk", "taking-dog-on-ferry", "taking-a-dog-on-trains-in-europe"],
+  "bringing-a-dog-to-usa-from-canada": ["bringing-a-dog-to-canada-from-usa", "returning-home-with-dog-after-international-travel", "dog-travel-health-certificate"],
+  "bringing-a-dog-to-canada-from-usa": ["bringing-a-dog-to-usa-from-canada", "returning-home-with-dog-after-international-travel", "packing-list-flying-with-dog"],
+  "bringing-a-dog-to-germany-from-usa": ["bringing-a-dog-to-italy-from-usa", "taking-a-dog-on-trains-in-europe", "connecting-flight-with-a-dog"],
+  "moving-to-australia-with-a-dog": ["airline-dog-crate-size-calculator", "international-dog-flight-cost-calculator", "first-48-hours-after-moving-abroad-with-a-dog"],
+  "taking-a-dog-on-trains-in-europe": ["taking-dog-on-ferry", "taking-a-dog-to-france-from-uk", "bringing-a-dog-to-germany-from-usa"],
   "taking-a-dog-to-france-from-uk": ["taking-dog-on-ferry", "dog-travel-health-certificate", "returning-home-with-dog-after-international-travel"],
   "taking-a-dog-from-south-africa-to-uk": ["international-dog-flight-cost-calculator", "airline-dog-crate-size-calculator", "pet-cargo-vs-checked-baggage"],
   "bringing-a-dog-to-italy-from-usa": ["dog-travel-health-certificate", "connecting-flight-with-a-dog", "returning-home-with-dog-after-international-travel"],
@@ -105,6 +111,9 @@ export default async function Page({ params }: Props) {
               {relatedTo(guide.slug).map(({ slug, title }) => (
                 <li key={slug}><Link href={`/${base}/${slug}`}>{title}</Link></li>
               ))}
+              {(mode === "cost" || guide.slug === "pet-cargo-vs-checked-baggage") && (
+                <li><Link href="/global-travel/pet-transport-quote-comparison">Compare pet transport quotes</Link></li>
+              )}
               <li><Link href="/global-travel/route-guides">Find route-specific dog travel guides</Link></li>
               <li><Link href="/global-travel/dog-passport-planner">Build a route in the Dog Passport Planner</Link></li>
               <li><Link href="/lab/dog-travel-checklist">Create a dog travel checklist</Link></li>

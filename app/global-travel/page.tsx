@@ -16,6 +16,7 @@ export default function Page() {
           <h2>Flying or taking a ferry with a dog</h2>
           <p>Work through carrier fit, flight costs, documentation and arrival logistics before you book.</p>
           <p><Link href="/global-travel/route-guides">Find dog travel guides by departure country and destination</Link>.</p>
+          <p><Link href="/global-travel/pet-transport-quote-comparison">Compare pet transport quotes side by side</Link> to see which services are included.</p>
           <h3>Before you book</h3>
           <ul>
             {dogFlightGuides.filter(({ checklist }) => !checklist).map(({ slug, title }) => (

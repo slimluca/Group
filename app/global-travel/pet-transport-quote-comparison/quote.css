@@ -1,0 +1,74 @@
+.quote-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: center;
+  margin-block: 1.5rem 2rem;
+}
+
+.quote-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.quote-grid fieldset {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #8b7340;
+  border-radius: 0.65rem;
+}
+
+.quote-grid legend {
+  padding-inline: 0.4rem;
+  font-weight: 700;
+}
+
+.quote-comparison label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.quote-comparison :is(input, select) {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem;
+  border: 1px solid #8b7340;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+
+.quote-currency {
+  max-width: 16rem;
+}
+
+.quote-grid output {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.quote-grid p {
+  margin: 0;
+}
+
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 760px) {
+  .quote-intro { grid-template-columns: minmax(0, 1fr); }
+}

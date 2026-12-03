@@ -1,7 +1,10 @@
+import { dogCrossBorderGuides } from "./dog-cross-border-guides";
+
 const britainEntry = { label: "GOV.UK entry requirements for pet dogs", url: "https://www.gov.uk/bring-pet-to-great-britain" };
 const britainRoutes = { label: "GOV.UK approved routes and companies", url: "https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets" };
 
 export const dogRouteGuides = [
+  ...dogCrossBorderGuides,
   {
     slug: "taking-a-dog-to-france-from-uk",
     title: "Taking a Dog to France From the UK",
