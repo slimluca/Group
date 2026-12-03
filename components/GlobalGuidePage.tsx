@@ -4,12 +4,15 @@ import type { GlobalGuide } from "@/data/global-guides";
 import { DogSitterInstructions } from "./DogSitterInstructions";
 import styles from "./GlobalGuidePage.module.css";
 
-function PracticalGuide({ guide }: { guide: GlobalGuide }) {
+type GuideDirectory = { href: string; label: string };
+const guidesDirectory = { href: "/guides", label: "Dog Owner Guides" };
+
+function PracticalGuide({ guide, directory }: { guide: GlobalGuide; directory: GuideDirectory }) {
   return (
     <article className="section">
       <div className="shell">
         <nav className="breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/guides">Dog Owner Guides</Link>
+          <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href={directory.href}>{directory.label}</Link>
         </nav>
         <header className={styles.heading}>
           <div><h1>{guide.title}</h1><p className="lead">{guide.description}</p></div>
@@ -57,8 +60,8 @@ function PracticalGuide({ guide }: { guide: GlobalGuide }) {
   );
 }
 
-export function GlobalGuidePage({ guide }: { guide: GlobalGuide }) {
-  if (guide.detail) return <PracticalGuide guide={guide} />;
+export function GlobalGuidePage({ guide, directory = guidesDirectory }: { guide: GlobalGuide; directory?: GuideDirectory }) {
+  if (guide.detail) return <PracticalGuide guide={guide} directory={directory} />;
   return <>
     <section className="global-guide-hero">
       <Image src={guide.hero.src} alt={guide.hero.alt} fill priority sizes="100vw" />

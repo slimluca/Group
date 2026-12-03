@@ -5,7 +5,7 @@ import { pageMetadata, jsonLd } from "@/lib/metadata";
 import { site } from "@/data/site";
 
 const title = "Dog-Friendly Cities Worldwide: City Guides for Dog Owners | Dog Haven Group";
-const description = "Explore dog-owner city guides for London, Cape Town, Rome and Melbourne, covering housing, parks, public spaces, transport, climate and everyday routines.";
+const description = "Compare dog-friendly city guides for Paris, Berlin, Amsterdam, Toronto, Sydney, Tokyo, London, Cape Town, Rome and Melbourne. Check transport and local dog areas.";
 export const metadata = pageMetadata(title, description, "world-atlas/dog-friendly-cities");
 export default function DogFriendlyCitiesPage() { return <>
   {jsonLd({"@context":"https://schema.org","@type":"CollectionPage",name:title,description,url:`${site.url}/world-atlas/dog-friendly-cities`,hasPart:dogFriendlyCities.map((city)=>({"@type":"Article",headline:city.title,url:`${site.url}/world-atlas/dog-friendly-cities/${city.slug}`}))})}

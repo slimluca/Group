@@ -1,6 +1,8 @@
-import { GlobalGuide } from "@/data/global-guides";
+import { dogCityTravelGuides } from "./dog-city-travel-guides";
+import type { GlobalGuide } from "@/data/global-guides";
 
 export const dogFriendlyCities: GlobalGuide[] = [
+  ...dogCityTravelGuides,
   {
     slug: "london",
     title: "Living With a Dog in London: Parks, Housing, Transport and Daily Routines",
