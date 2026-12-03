@@ -82,7 +82,7 @@ export default function HomePage() {
               <span className="pathway-card-wash" aria-hidden="true" />
               <span className="pathway-card-content">
                 <span className="pathway-number">02</span>
-                <strong>Plan a journey</strong>
+                <strong>Dog travel guides</strong>
                 <span>Find route guides, flight calculators and help with travel documents.</span>
                 <span className="pathway-arrow" aria-hidden="true">→</span>
               </span>
@@ -97,7 +97,7 @@ export default function HomePage() {
               <span className="pathway-card-wash" aria-hidden="true" />
               <span className="pathway-card-content">
                 <span className="pathway-number">03</span>
-                <strong>Build a better ownership plan</strong>
+                <strong>Dog care guides</strong>
                 <span>Practical guidance for a healthier life together.</span>
                 <span className="pathway-arrow" aria-hidden="true">→</span>
               </span>
@@ -298,11 +298,11 @@ export default function HomePage() {
           <div className="home-story-grid">
             <Link className="home-story-card" href="/academy/first-time-dog-owner-guide">
               <Image src="/images/doghavengroup/visuals/academy-first-dog-puppy-plan.webp" alt="A young puppy sleeping while its new owners quietly prepare a first-month plan" fill sizes="(max-width: 760px) 100vw, 50vw" />
-              <span><small>First dog</small><strong>Prepare the home, budget and first month with confidence.</strong></span>
+              <span><small>First dog</small><strong>First-time dog owner guide</strong></span>
             </Link>
             <Link className="home-story-card" href="/academy/senior-dog-care">
               <Image src="/images/doghavengroup/visuals/academy-senior-black-labrador.webp" alt="A senior black Labrador resting comfortably beside its owner in a bright home" fill sizes="(max-width: 760px) 100vw, 50vw" />
-              <span><small>Senior years</small><strong>Protect comfort, routine and dignity as needs change.</strong></span>
+              <span><small>Senior years</small><strong>Senior dog care guide</strong></span>
             </Link>
           </div>
         </div>
@@ -317,26 +317,10 @@ export default function HomePage() {
               resources.
             </h2>
             <p>
-              The first version of Dog Haven Group includes the{" "}
-              <Link href="/world-atlas">World Atlas</Link>,{" "}
-              <Link href="/global-travel">Global Travel</Link>,{" "}
-              <Link href="/lab">Dog Haven Group Lab</Link>,{" "}
-              <Link href="/academy">Dog Haven Group Academy</Link>,{" "}
-              <Link href="/journal">Dog Haven Group Journal</Link>,{" "}
-              <Link href="/downloads">Download Library</Link>,{" "}
-              <Link href="/countries">Country Network</Link>, and{" "}
-              <Link href="/doghaven-universe">Dog Haven Group Universe</Link>.
-              This structure gives the site room to grow without creating thin
-              pages or making the homepage behave like a generic blog index.
-            </p>
-            <p>
-              The <Link href="/downloads">Download Library</Link> now begins
-              with a real branded starter guide. The{" "}
-              <Link href="/journal">Dog Haven Group Journal</Link> is positioned
-              as a premium insights room for travel planning, safety guidance,
-              network updates, and country spotlights. The Atlas and Travel
-              sections provide the global frame, while the Lab turns decisions
-              into usable planning tools.
+              Read the <Link href="/journal">Dog Haven Group Journal</Link> for
+              country spotlights and stories about living and travelling with dogs.
+              Explore the <Link href="/doghaven-universe">Dog Haven Group network</Link>{" "}
+              to find country-specific guidance.
             </p>
           </div>
           <figure className="homepage-media-frame">

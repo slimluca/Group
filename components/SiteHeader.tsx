@@ -34,7 +34,7 @@ export function SiteHeader() {
             <Image src="/brand/dog-haven-group-logo-128.png" alt="" width={54} height={54} priority />
           </span>
           <span className="brand-copy">
-            <strong>Dog Haven Group</strong>
+            <span className="brand-name">Dog Haven Group</span>
             <span>Global dog ownership platform</span>
           </span>
         </Link>

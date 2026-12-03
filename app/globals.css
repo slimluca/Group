@@ -732,7 +732,7 @@ main a:not(.button):not(.nav-card):not(.country-card):not(.article-card) {
   flex-basis: 48px;
 }
 
-.brand strong {
+.brand .brand-name {
   display: block;
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.04rem;
@@ -2171,8 +2171,8 @@ textarea {
 
 .header-inner { min-height: 82px; }
 .brand-mark { width: 50px; height: 50px; flex-basis: 50px; }
-.brand-copy strong { color: #fff8e9; font-size: 1rem; letter-spacing: .12em; }
-.brand-copy span { display: none; }
+.brand-copy .brand-name { color: #fff8e9; font-size: 1rem; letter-spacing: .12em; }
+.brand-copy span:not(.brand-name) { display: none; }
 .template-nav { gap: clamp(16px, 2vw, 32px); }
 .template-nav a { padding: 29px 0 25px; color: rgba(255,248,233,.84); font-size: .92rem; }
 .template-nav a.active { color: #fff8e9; }
@@ -2517,8 +2517,8 @@ textarea {
 .header-inner { min-height: 84px; }
 .brand { min-width: max-content; }
 .brand-mark { width: 48px; height: 48px; flex-basis: 48px; box-shadow: none; }
-.brand-copy strong { font-size: 1.02rem; letter-spacing: .14em; }
-.brand-copy span { display: none; }
+.brand-copy .brand-name { font-size: 1.02rem; letter-spacing: .14em; }
+.brand-copy span:not(.brand-name) { display: none; }
 .template-nav { gap: clamp(18px, 2.5vw, 42px); font-family: var(--font-display), Georgia, serif; font-size: 1.05rem; }
 .template-nav a { position: relative; color: #f8f2e5; padding: 29px 0 24px; white-space: nowrap; }
 .template-nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 13px; height: 2px; background: var(--gold-soft); }

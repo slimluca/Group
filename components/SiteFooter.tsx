@@ -99,7 +99,7 @@ export function SiteFooter() {
                 />
               </span>
               <span className="brand-copy">
-                <strong id="footer-brand-heading">Dog Haven Group</strong>
+                <span className="brand-name" id="footer-brand-heading">Dog Haven Group</span>
                 <span>Dog ownership intelligence</span>
               </span>
             </Link>
