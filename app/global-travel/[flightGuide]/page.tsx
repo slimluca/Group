@@ -10,6 +10,27 @@ import "./flight-guide.css";
 type Props = { params: Promise<{ flightGuide: string }> };
 const base = "global-travel";
 const imagePath = (slug: string) => `/images/dog-flight-guides/${slug}.webp`;
+const detailPath = (slug: string) => imagePath(`${slug}-detail`);
+const relatedSlugs: Record<string, string[]> = {
+  "crate-training-dog-for-flight": ["airline-dog-crate-size-calculator", "packing-list-flying-with-dog", "pet-cargo-vs-checked-baggage"],
+  "connecting-flight-with-a-dog": ["flying-with-a-dog-in-cabin", "dog-flight-cancelled-rebooking-checklist", "dog-flight-temperature-restrictions"],
+  "taking-dog-on-ferry": ["returning-home-with-dog-after-international-travel", "dog-travel-health-certificate", "first-48-hours-after-moving-abroad-with-a-dog"],
+  "returning-home-with-dog-after-international-travel": ["dog-travel-health-certificate", "connecting-flight-with-a-dog", "taking-dog-on-ferry"],
+  "dog-flight-cancelled-rebooking-checklist": ["connecting-flight-with-a-dog", "dog-flight-temperature-restrictions", "international-dog-flight-cost-calculator"],
+  "dog-flight-temperature-restrictions": ["dog-flight-cancelled-rebooking-checklist", "flying-with-short-nosed-dog", "pet-cargo-vs-checked-baggage"],
+  "flying-with-short-nosed-dog": ["dog-flight-temperature-restrictions", "airline-dog-crate-size-calculator", "taking-dog-on-ferry"],
+  "packing-list-flying-with-dog": ["crate-training-dog-for-flight", "dog-travel-health-certificate", "first-48-hours-after-moving-abroad-with-a-dog"],
+  "airline-dog-crate-size-calculator": ["crate-training-dog-for-flight", "pet-cargo-vs-checked-baggage", "international-dog-flight-cost-calculator"],
+  "international-dog-flight-cost-calculator": ["pet-cargo-vs-checked-baggage", "airline-dog-crate-size-calculator", "dog-flight-cancelled-rebooking-checklist"],
+  "flying-with-a-dog-in-cabin": ["connecting-flight-with-a-dog", "packing-list-flying-with-dog", "flying-with-short-nosed-dog"],
+  "pet-cargo-vs-checked-baggage": ["airline-dog-crate-size-calculator", "international-dog-flight-cost-calculator", "dog-flight-temperature-restrictions"],
+  "dog-travel-health-certificate": ["returning-home-with-dog-after-international-travel", "connecting-flight-with-a-dog", "packing-list-flying-with-dog"],
+  "first-48-hours-after-moving-abroad-with-a-dog": ["packing-list-flying-with-dog", "international-dog-flight-cost-calculator", "dog-flight-cancelled-rebooking-checklist"],
+};
+
+function relatedTo(slug: string) {
+  return dogFlightGuides.filter((guide) => relatedSlugs[slug]?.includes(guide.slug));
+}
 
 export function generateStaticParams() {
   return dogFlightGuides.map(({ slug }) => ({ flightGuide: slug }));
@@ -20,7 +41,7 @@ export async function generateMetadata({ params }: Props) {
   const guide = dogFlightGuides.find(({ slug }) => slug === flightGuide);
   if (!guide) notFound();
   return pageMetadata(guide.title, guide.description, `${base}/${guide.slug}`, {
-    url: imagePath(guide.slug), width: 508, height: 508, alt: guide.alt,
+    url: imagePath(guide.slug), width: guide.detailAlt ? 432 : 508, height: guide.detailAlt ? 432 : 508, alt: guide.alt,
   });
 }
 
@@ -47,7 +68,7 @@ export default async function Page({ params }: Props) {
         <header className="flight-guide-header">
           <div><h1>{guide.title}</h1><p className="lead">{guide.description}</p></div>
           <figure>
-            <Image src={imagePath(guide.slug)} alt={guide.alt} width={508} height={508}
+            <Image src={imagePath(guide.slug)} alt={guide.alt} width={guide.detailAlt ? 432 : 508} height={guide.detailAlt ? 432 : 508}
               sizes="(max-width: 800px) 100vw, 440px" preload />
             <figcaption>Illustrative image</figcaption>
           </figure>
@@ -60,10 +81,25 @@ export default async function Page({ params }: Props) {
               {mode && index === (mode === "crate" ? 0 : 1) && <FlightCalculator mode={mode} />}
             </section>
           ))}
+          {guide.checklist && (
+            <section className="flight-checklist">
+              <div>
+                <h2>Before you travel</h2>
+                <ul>{guide.checklist.map((task) => <li key={task}>{task}</li>)}</ul>
+              </div>
+              {guide.detailAlt && (
+                <figure>
+                  <Image src={detailPath(guide.slug)} alt={guide.detailAlt} width={432} height={432}
+                    sizes="(max-width: 800px) 100vw, 320px" />
+                  <figcaption>Illustrative image</figcaption>
+                </figure>
+              )}
+            </section>
+          )}
           <section>
             <h2>Continue planning your dog’s trip</h2>
             <ul>
-              {dogFlightGuides.filter(({ slug }) => slug !== guide.slug).map(({ slug, title }) => (
+              {relatedTo(guide.slug).map(({ slug, title }) => (
                 <li key={slug}><Link href={`/${base}/${slug}`}>{title}</Link></li>
               ))}
               <li><Link href="/global-travel/dog-passport-planner">Build a route in the Dog Passport Planner</Link></li>

@@ -12,10 +12,17 @@ export default function Page() {
       <EditorialPage page={page} />
       <section className="section">
         <div className="shell information-copy">
-          <h2>Flying internationally with a dog</h2>
+          <h2>Flying or taking a ferry with a dog</h2>
           <p>Work through carrier fit, flight costs, documentation and arrival logistics before you book.</p>
+          <h3>Before you book</h3>
           <ul>
-            {dogFlightGuides.map(({ slug, title }) => (
+            {dogFlightGuides.filter(({ checklist }) => !checklist).map(({ slug, title }) => (
+              <li key={slug}><Link href={`/global-travel/${slug}`}>{title}</Link></li>
+            ))}
+          </ul>
+          <h3>Preparing for the journey</h3>
+          <ul>
+            {dogFlightGuides.filter(({ checklist }) => checklist).map(({ slug, title }) => (
               <li key={slug}><Link href={`/global-travel/${slug}`}>{title}</Link></li>
             ))}
           </ul>

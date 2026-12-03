@@ -15,6 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...new Set(staticPaths)].map((path) => ({
     url: `${site.url}${path ? `/${path}` : ""}`,
     images: dogFlightGuides.filter(({ slug }) => path === `global-travel/${slug}`)
-      .map(({ slug }) => `${site.url}/images/dog-flight-guides/${slug}.webp`),
+      .flatMap(({ slug, detailAlt }) => {
+        const imageBase = `${site.url}/images/dog-flight-guides/${slug}`;
+        return detailAlt ? [`${imageBase}.webp`, `${imageBase}-detail.webp`] : [`${imageBase}.webp`];
+      }),
   }));
 }

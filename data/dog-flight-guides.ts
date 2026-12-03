@@ -1,8 +1,22 @@
+import { dogFlightPreparation } from "./dog-flight-preparation";
+
 const iata = { label: "IATA traveller’s pet guidance", url: "https://www.iata.org/pets/" };
 const usda = { label: "USDA APHIS pet travel and endorsement FAQ", url: "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/frequently-asked-questions-about-traveling-your-pet" };
 const britain = { label: "GOV.UK pet travel documentation", url: "https://www.gov.uk/bring-pet-to-great-britain/which-pet-travel-document" };
 
-export const dogFlightGuides = [
+type DogFlightGuide = {
+  slug: string;
+  title: string;
+  description: string;
+  alt: string;
+  detailAlt?: string;
+  sections: string[][];
+  checklist?: string[];
+  sources: { label: string; url: string }[];
+};
+
+export const dogFlightGuides: DogFlightGuide[] = [
+  ...dogFlightPreparation,
   {
     slug: "airline-dog-crate-size-calculator",
     title: "Airline Dog Crate Size Calculator",

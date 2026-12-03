@@ -41,3 +41,18 @@
 @media (max-width: 800px) {
   .flight-guide-header { grid-template-columns: minmax(0, 1fr); }
 }
+
+.flight-checklist {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.flight-checklist figure { margin: 0; }
+.flight-checklist img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+.flight-checklist figcaption { margin-top: 0.4rem; font-size: 0.8rem; }
+
+@media (max-width: 800px) {
+  .flight-checklist { grid-template-columns: minmax(0, 1fr); }
+}
