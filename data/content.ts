@@ -372,12 +372,12 @@ export const pages: Record<string, PageContent> = {
   },
   "route-guides": {
     slug: "global-travel/route-guides",
-    title: "Dog Haven Route Guides | International Dog Travel Planning",
+    title: "International Dog Travel Guides by Route | Dog Haven Group",
     description:
-      "Dog Haven Route Guides helps owners structure international dog travel research across origin, transit, destination, transport, documents, and arrival planning.",
+      "Find international dog travel guides for journeys from Great Britain, the USA, Canada and South Africa. Compare documents, crossings and arrival steps.",
     eyebrow: "Route Guides",
-    hero: "Route research works best when origin, transit, destination, carrier, welfare, and arrival questions are kept separate.",
-    heroImage: { src: "/images/doghavengroup/travel/route-guides-world-map.svg", alt: "A world map with future dog travel route guide lines between South Africa, the UK, the USA, Italy, and Australia." },
+    hero: "International dog travel guides by route",
+    heroImage: { src: "/images/doghavengroup/travel/route-guides-world-map.svg", alt: "Illustrated map showing international routes between South Africa, the UK, the USA, Italy and Australia." },
     sections: [
       {
         title: "How to research an international dog route",

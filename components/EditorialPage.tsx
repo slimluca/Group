@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import type { PageContent } from "@/data/content";
 import { MediaFrame, resolveEditorialImageSrc } from "./MediaFrame";
@@ -26,7 +27,7 @@ const templateHeroAssets: Record<string, { src: string; alt: string; className: 
   },
 };
 
-export function EditorialPage({ page }: { page: PageContent }) {
+export function EditorialPage({ page, children }: { page: PageContent; children?: ReactNode }) {
   const templateKind = ["world-atlas", "global-travel", "academy", "lab"].includes(page.slug)
     ? page.slug
     : undefined;
@@ -177,6 +178,7 @@ export function EditorialPage({ page }: { page: PageContent }) {
         </div>
       </section>
       {templateIntro}
+      {children}
       {page.sections.map((section, index) => (
         <section
           className={`section content-section ${section.image ? "content-section-with-media" : "content-section-reading"} ${index % 2 === 0 ? "editorial" : ""}`}
