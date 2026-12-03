@@ -1,50 +1,71 @@
+import Image from "next/image";
 import Link from "next/link";
-import { MediaFrame } from "@/components/MediaFrame";
 import { downloadResources } from "@/data/download-resources";
-import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/data/site";
+import { jsonLd, pageMetadata } from "@/lib/metadata";
 
 const guide = downloadResources[0];
+const path = "downloads/global-dog-owner-starter-guide";
+const title = "Free Dog Owner Starter Guide PDF";
+const description = "Download the free 22-page Dog Haven Group guide to day-to-day life with a dog. Includes first-time owner, budget, puppy preparation and travel worksheets.";
 const downloadHref = `/downloads/${guide.filename}`;
+const cover = {
+  url: "/images/doghavengroup/care-guides/dog-owner-starter-guide-cover.webp",
+  width: 520,
+  height: 736,
+  alt: "Cover of the Dog Haven Group Global Dog Owner Starter Guide PDF",
+};
 
-export const metadata = pageMetadata("Global Dog Owner Starter Guide PDF | Dog Haven Group", "Download the Dog Haven Group Global Dog Owner Starter Guide PDF for first-time owners, puppy planning, dog travel, moving abroad, costs, and safety.", "downloads/global-dog-owner-starter-guide");
+export const metadata = pageMetadata(title, description, path, cover);
 
 export default function Page() {
   return (
     <>
-      <section className="page-hero">
-        <div className="shell">
-          <div className="page-hero-copy">
-            <p className="eyebrow">Download Library</p>
-            <h1>The Dog Haven Group Global Dog Owner Starter Guide</h1>
-            <p className="lead">The first official Dog Haven Group PDF is available now: a polished starter guide for dog owners comparing lifestyle fit, costs, puppy preparation, global travel, moving abroad, safety planning, and country-network next steps.</p>
-            <div className="actions"><Link className="button" href={downloadHref}>Download PDF</Link><Link className="button secondary" href="/downloads">Back to downloads</Link></div>
-          </div>
-        </div>
-      </section>
-      <section className="section editorial">
-        <div className="shell split">
-          <div>
-            <p className="eyebrow">Inside the guide</p>
-            <h2>A premium printable framework, not a plain document.</h2>
-            <p>The guide includes a branded cover page, DogHavenGroup.com footer, circular Dog Haven Group logo, professional black and gold styling, internal website links, and printable planning worksheets. It introduces the Dog Haven Group approach to global dog ownership without copying country-site content or pretending general guidance can replace current official sources.</p>
-            <p>Sections cover welcome and orientation, global dog ownership thinking, choosing the right dog for your lifestyle, budgeting, puppy preparation, first-time owner planning, travelling abroad, moving abroad, safety and emergency planning, and the South Africa, United States, and Italy country network.</p>
-          </div>
-          <MediaFrame image={{ src: "/images/doghavengroup/downloads/download-library-premium-guides.svg", alt: "Dog Haven Group branded PDF guides and worksheets arranged in a premium download library." }} />
-        </div>
-      </section>
+      {jsonLd({
+        "@context": "https://schema.org",
+        "@type": "DigitalDocument",
+        name: title,
+        description,
+        url: `${site.url}/${path}`,
+        image: `${site.url}${cover.url}`,
+        isAccessibleForFree: true,
+        encoding: {
+          "@type": "MediaObject",
+          contentUrl: `${site.url}${downloadHref}`,
+          encodingFormat: "application/pdf",
+        },
+      })}
       <section className="section">
         <div className="shell split">
           <div>
-            <p className="eyebrow">Suggested next steps</p>
-            <h2>Use the PDF with the live platform.</h2>
-            <p>Start with the guide, then move into the live sections that match your decision: compare conditions in the <Link href="/world-atlas">World Atlas</Link>, prepare route questions through <Link href="/global-travel">Global Travel</Link>, use interactive planning in the <Link href="/lab">Dog Haven Group Lab</Link>, deepen first-owner learning in the <Link href="/academy">Academy</Link>, and choose local context through the <Link href="/countries">Country Network</Link>.</p>
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/downloads">Downloads</Link>
+            </nav>
+            <h1>{title}</h1>
+            <p className="lead">Get ready to live with a dog. This 22-page Dog Haven Group PDF helps you plan the daily routine, estimate costs, prepare your home and organise travel.</p>
+            <div className="actions">
+              <a className="button" href={downloadHref} download>Download free PDF</a>
+              <Link className="button secondary" href={downloadHref}>Open the PDF</Link>
+            </div>
+            <p>A4 printable guide. You can open it without creating an account.</p>
           </div>
-          <div className="panel">
-            <p className="eyebrow">Download status</p>
-            <h3>PDF available</h3>
-            <p>The active download points to <code>{guide.filename}</code>. No broken download button is used.</p>
-            <Link className="button" href={downloadHref}>Download the guide</Link>
-          </div>
+          <Image src={cover.url} width={cover.width} height={cover.height} alt={cover.alt}
+            sizes="(max-width: 760px) 65vw, 340px" preload style={{ width: "min(100%, 340px)", height: "auto", justifySelf: "center" }} />
+        </div>
+      </section>
+      <section className="section">
+        <div className="shell information-copy">
+          <h2>What you can plan with the guide</h2>
+          <p>Start with the lifestyle pages if you are choosing a dog. They help you discuss space, daily time and household responsibilities before deciding. Use the budget worksheet to note both the costs you expect each month and larger occasional expenses you need to plan for.</p>
+          <p>If you are bringing home a puppy or newly adopted adult, use the home and safety pages to decide which rooms and doors need attention, who handles the daily routine and how you will get help if your plans change. The country and travel sections help you record questions for your vet, transport provider or destination authority.</p>
+          <h2>Continue online</h2>
+          <ul>
+            <li><Link href="/guides/questions-to-ask-before-adopting-a-dog">Questions to ask before adopting a dog</Link></li>
+            <li><Link href="/guides/first-week-with-a-rescue-dog">Plan your first week with a rescue dog</Link></li>
+            <li><Link href="/lab/global-dog-cost-calculator">Estimate your ongoing dog ownership costs</Link></li>
+            <li><Link href="/global-travel/dog-passport-planner">Organise travel in the Dog Passport Planner</Link></li>
+            <li><Link href="/guides/dog-sitter-instructions-template">Create a care sheet for your dog sitter</Link></li>
+          </ul>
         </div>
       </section>
     </>

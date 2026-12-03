@@ -9,7 +9,9 @@ export function generateStaticParams() { return globalGuides.map((guide) => ({ g
 export async function generateMetadata({ params }: { params: Promise<{ guide: string }> }) {
   const { guide: slug } = await params;
   const guide = globalGuides.find((item) => item.slug === slug);
-  return guide ? pageMetadata(guide.title, guide.description, `guides/${guide.slug}`) : {};
+  return guide ? pageMetadata(guide.title, guide.description, `guides/${guide.slug}`, guide.detail
+    ? { url: guide.hero.src, width: 496, height: 496, alt: guide.hero.alt }
+    : undefined) : {};
 }
 export default async function GlobalGuideRoute({ params }: { params: Promise<{ guide: string }> }) {
   const { guide: slug } = await params;

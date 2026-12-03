@@ -1,15 +1,21 @@
+import { dogCareGuides } from "./dog-care-guides";
+
 export type GlobalGuide = {
   slug: string;
   title: string;
   description: string;
   eyebrow: string;
   hero: { src: string; alt: string };
+  detail?: { src: string; alt: string };
+  sources?: { label: string; url: string }[];
+  related?: { label: string; href: string }[];
   intro: string[];
   sections: { title: string; body: string[] }[];
   checklist: string[];
 };
 
 export const globalGuides: GlobalGuide[] = [
+  ...dogCareGuides,
   {
     slug: "best-dogs-for-hot-climates",
     title: "Best Dogs for Hot Climates: Breed Traits, Heat Planning and Safer Routines",

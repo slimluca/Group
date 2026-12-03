@@ -1,8 +1,63 @@
 import Image from "next/image";
 import Link from "next/link";
-import { GlobalGuide } from "@/data/global-guides";
+import type { GlobalGuide } from "@/data/global-guides";
+import { DogSitterInstructions } from "./DogSitterInstructions";
+import styles from "./GlobalGuidePage.module.css";
+
+function PracticalGuide({ guide }: { guide: GlobalGuide }) {
+  return (
+    <article className="section">
+      <div className="shell">
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/guides">Dog Owner Guides</Link>
+        </nav>
+        <header className={styles.heading}>
+          <div><h1>{guide.title}</h1><p className="lead">{guide.description}</p></div>
+          <Image src={guide.hero.src} alt={guide.hero.alt} width={496} height={496}
+            sizes="(max-width: 760px) 100vw, 45vw" preload />
+        </header>
+        <div className={styles.content}>
+          {guide.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        {guide.slug === "dog-sitter-instructions-template" && (
+          <section className={styles.sitter}>
+            <h2>Build your dog’s care sheet</h2>
+            <DogSitterInstructions />
+          </section>
+        )}
+        <div className={styles.content}>
+          {guide.sections.map(({ title, body }) => (
+            <section key={title}>
+              <h2>{title}</h2>
+              {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </section>
+          ))}
+        </div>
+        <section className={styles.checklist}>
+          <div>
+            <h2>Checklist</h2>
+            <ul>{guide.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          {guide.detail && <Image src={guide.detail.src} alt={guide.detail.alt} width={496} height={496}
+            sizes="(max-width: 760px) 100vw, 40vw" />}
+        </section>
+        <div className={styles.content}>
+          {guide.related && <section>
+            <h2>Keep planning</h2>
+            <ul>{guide.related.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          </section>}
+          {guide.sources && <section>
+            <h2>Further guidance</h2>
+            <ul>{guide.sources.map(({ url, label }) => <li key={url}><a href={url}>{label}</a></li>)}</ul>
+          </section>}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export function GlobalGuidePage({ guide }: { guide: GlobalGuide }) {
+  if (guide.detail) return <PracticalGuide guide={guide} />;
   return <>
     <section className="global-guide-hero">
       <Image src={guide.hero.src} alt={guide.hero.alt} fill priority sizes="100vw" />

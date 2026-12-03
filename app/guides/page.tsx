@@ -4,8 +4,8 @@ import { globalGuides } from "@/data/global-guides";
 import { pageMetadata, jsonLd } from "@/lib/metadata";
 import { site } from "@/data/site";
 
-const title = "Global Dog Owner Guides: Climate, Apartments, Travel and Breed Fit | Dog Haven Group";
-const description = "Practical dog owner guides covering hot climates, apartment living, first-time ownership, international travel and native breeds by country.";
+const title = "Dog Owner Guides: Adoption, Dog Care, Housing and Travel | Dog Haven Group";
+const description = "Find practical dog owner guides on adoption, the first week with a rescue dog, sitter instructions, boarding, rental viewings, travel and breed fit.";
 export const metadata = pageMetadata(title, description, "guides");
 export default function GuidesPage() { return <>
   {jsonLd({"@context":"https://schema.org","@type":"CollectionPage",name:title,description,url:`${site.url}/guides`,hasPart:[...globalGuides.map((guide)=>({"@type":"Article",headline:guide.title,url:`${site.url}/guides/${guide.slug}`})),{"@type":"CollectionPage",headline:"Dog Breed Comparisons",url:`${site.url}/guides/breed-comparisons`}]})}

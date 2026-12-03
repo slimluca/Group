@@ -18,15 +18,15 @@ export default function Page() {
             <p className="eyebrow">Available now</p>
             <h2>{featured.title}</h2>
             <p>{featured.description}</p>
-            <p>This first download anchors the library: polished, practical, and connected back into the <Link href="/world-atlas">World Atlas</Link>, <Link href="/global-travel">Global Travel</Link>, <Link href="/lab">Lab</Link>, <Link href="/academy">Academy</Link>, and <Link href="/countries">Country Network</Link>.</p>
+            <p>Download the free 22-page PDF to plan the costs, routines and practical decisions that come with living with a dog.</p>
             <div className="actions">
-              <Link className="button" href={featured.slug ?? "/downloads"}>Open guide page</Link>
+              <Link className="button" href={featured.slug ?? "/downloads"}>Free dog owner guide</Link>
               <Link className="button secondary" href={`/downloads/${featured.filename}`}>Download PDF</Link>
             </div>
           </div>
           <div className="resource-panel">
             <span className="status-pill available">Available</span>
-            <h3>{featured.filename}</h3>
+            <h3>22-page printable PDF</h3>
             <p>{featured.benefit}</p>
             <Link href={featured.relatedHref}>{featured.relatedLabel}</Link>
           </div>

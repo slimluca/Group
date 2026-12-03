@@ -10,13 +10,19 @@ import { breedComparisons } from "@/data/breed-comparisons";
 import { dogFlightGuides } from "@/data/dog-flight-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const ownerGuideImages = new Map<string, string[]>([
+    ["downloads/global-dog-owner-starter-guide", [`${site.url}/images/doghavengroup/care-guides/dog-owner-starter-guide-cover.webp`]],
+    ...globalGuides.flatMap(({ slug, hero, detail }) =>
+      detail ? [[`guides/${slug}`, [hero.src, detail.src].map((src) => `${site.url}${src}`)]] as const : [],
+    ),
+  ]);
   const indexBase = "world-atlas/global-dog-ownership-index";
   const staticPaths = ["", ...dogFlightGuides.map(({ slug }) => `global-travel/${slug}`), ...Object.values(pages).map((page) => page.slug), "dogweddingkit", "world-atlas/dogs-of-the-world", "world-atlas/dog-friendly-cities", "world-atlas/dog-friendly-cities/london", "world-atlas/dog-friendly-cities/cape-town", "world-atlas/dog-friendly-cities/rome", "world-atlas/dog-friendly-cities/melbourne", ...worldDogStories.map((story) => `world-atlas/dogs-of-the-world/${story.slug}`), "guides", "guides/breed-comparisons", ...breedComparisons.map((comparison) => `guides/breed-comparisons/${comparison.slug}`), ...globalGuides.map((guide) => `guides/${guide.slug}`), `${indexBase}/compare`, `${indexBase}/methodology`, `${indexBase}/sources`, ...countriesAlphabetical.map((country) => `${indexBase}/${country.slug}`), "global-travel/dog-passport-planner", "global-travel/relocation", "global-travel/relocation-timeline", "global-travel/document-planning", "global-travel/pet-transport-quote-comparison", "downloads/global-dog-owner-starter-guide", "lab/global-dog-cost-calculator", "lab/breed-fit-quiz", "lab/puppy-readiness-quiz", "lab/dog-travel-checklist", "lab/dog-age-calculator", "lab/dog-name-generator", ...academyTopics.map((topic) => `academy/${topic.slug}`), ...journalArticles.map((article) => `journal/${article.slug}`)];
   return [...new Set(staticPaths)].map((path) => ({
     url: `${site.url}${path ? `/${path}` : ""}`,
     images: path === "global-travel/pet-transport-quote-comparison"
       ? [`${site.url}/images/dog-flight-guides/pet-transport-quote-comparison.webp`]
-      : dogFlightGuides.filter(({ slug }) => path === `global-travel/${slug}`)
+      : ownerGuideImages.get(path) ?? dogFlightGuides.filter(({ slug }) => path === `global-travel/${slug}`)
       .flatMap(({ slug, detailAlt }) => {
         const imageBase = `${site.url}/images/dog-flight-guides/${slug}`;
         return detailAlt ? [`${imageBase}.webp`, `${imageBase}-detail.webp`] : [`${imageBase}.webp`];
