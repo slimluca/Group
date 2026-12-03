@@ -1,0 +1,81 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { dogFlightGuides } from "@/data/dog-flight-guides";
+import { site } from "@/data/site";
+import { jsonLd, pageMetadata } from "@/lib/metadata";
+import { FlightCalculator } from "./calculator";
+import "./flight-guide.css";
+
+type Props = { params: Promise<{ flightGuide: string }> };
+const base = "global-travel";
+const imagePath = (slug: string) => `/images/dog-flight-guides/${slug}.webp`;
+
+export function generateStaticParams() {
+  return dogFlightGuides.map(({ slug }) => ({ flightGuide: slug }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { flightGuide } = await params;
+  const guide = dogFlightGuides.find(({ slug }) => slug === flightGuide);
+  if (!guide) notFound();
+  return pageMetadata(guide.title, guide.description, `${base}/${guide.slug}`, {
+    url: imagePath(guide.slug), width: 508, height: 508, alt: guide.alt,
+  });
+}
+
+export default async function Page({ params }: Props) {
+  const { flightGuide } = await params;
+  const guide = dogFlightGuides.find(({ slug }) => slug === flightGuide);
+  if (!guide) notFound();
+  const mode = guide.slug === "airline-dog-crate-size-calculator" ? "crate"
+    : guide.slug === "international-dog-flight-cost-calculator" ? "cost" : undefined;
+
+  return (
+    <article className="section flight-guide">
+      {jsonLd({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Global Travel", item: `${site.url}/${base}` },
+          { "@type": "ListItem", position: 3, name: guide.title, item: `${site.url}/${base}/${guide.slug}` },
+        ],
+      })}
+      <div className="shell">
+        <nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <Link href="/global-travel">Global Travel</Link></nav>
+        <header className="flight-guide-header">
+          <div><h1>{guide.title}</h1><p className="lead">{guide.description}</p></div>
+          <figure>
+            <Image src={imagePath(guide.slug)} alt={guide.alt} width={508} height={508}
+              sizes="(max-width: 800px) 100vw, 440px" preload />
+            <figcaption>Illustrative image</figcaption>
+          </figure>
+        </header>
+        <div className="information-copy">
+          {guide.sections.map(([heading, body], index) => (
+            <section key={heading}>
+              <h2>{heading}</h2>
+              <p>{body}</p>
+              {mode && index === (mode === "crate" ? 0 : 1) && <FlightCalculator mode={mode} />}
+            </section>
+          ))}
+          <section>
+            <h2>Continue planning your dog’s trip</h2>
+            <ul>
+              {dogFlightGuides.filter(({ slug }) => slug !== guide.slug).map(({ slug, title }) => (
+                <li key={slug}><Link href={`/${base}/${slug}`}>{title}</Link></li>
+              ))}
+              <li><Link href="/global-travel/dog-passport-planner">Build a route in the Dog Passport Planner</Link></li>
+              <li><Link href="/lab/dog-travel-checklist">Create a dog travel checklist</Link></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Official guidance</h2>
+            <ul>{guide.sources.map(({ label, url }) => <li key={url}><a href={url}>{label}</a></li>)}</ul>
+          </section>
+        </div>
+      </div>
+    </article>
+  );
+}

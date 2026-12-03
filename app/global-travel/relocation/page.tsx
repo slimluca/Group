@@ -72,6 +72,16 @@ const planningSections = [
 
 const linkedResources = [
   {
+    href: "/global-travel/international-dog-flight-cost-calculator",
+    title: "International Dog Flight Cost Calculator",
+    text: "Compare the whole journey cost across transport providers."
+  },
+  {
+    href: "/global-travel/first-48-hours-after-moving-abroad-with-a-dog",
+    title: "Your First 48 Hours After Arrival",
+    text: "Organise collection, accommodation and the first night."
+  },
+  {
     href: "/global-travel/dog-passport-planner",
     title: "Passport Planner",
     text: "Build a private browser-saved route plan with timeline phases, official-source prompts and checklist progress."

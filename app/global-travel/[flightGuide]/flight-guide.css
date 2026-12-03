@@ -1,0 +1,43 @@
+.flight-guide-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin: 2rem 0 3rem;
+}
+
+.flight-guide-header figure { margin: 0; }
+.flight-guide-header img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+.flight-guide-header figcaption { margin-top: 0.4rem; font-size: 0.8rem; }
+.flight-guide .information-copy section { margin-block: 2rem; }
+.flight-guide a { text-decoration: underline; text-underline-offset: 0.2em; }
+
+.flight-calculator { margin-block: 1.5rem; }
+.flight-calculator fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #8b7340;
+  border-radius: 0.75rem;
+  min-width: 0;
+}
+
+.flight-calculator legend { padding-inline: 0.5rem; font-weight: 700; }
+.flight-calculator label { display: grid; gap: 0.35rem; align-content: start; }
+.flight-calculator :is(input[type="number"], select) {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #8b7340;
+  border-radius: 0.35rem;
+}
+.flight-calculator .flight-checkbox { display: flex; align-items: center; gap: 0.5rem; }
+.flight-calculator :is(.flight-checkbox, output, p) { grid-column: 1 / -1; }
+.flight-calculator output:empty { display: none; }
+.flight-calculator output { font-weight: 700; }
+.flight-calculator button { justify-self: start; }
+
+@media (max-width: 800px) {
+  .flight-guide-header { grid-template-columns: minmax(0, 1fr); }
+}

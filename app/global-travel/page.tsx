@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EditorialPage } from "@/components/EditorialPage";
+import { dogFlightGuides } from "@/data/dog-flight-guides";
 import { pages } from "@/data/content";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -9,6 +10,17 @@ export default function Page() {
   return (
     <>
       <EditorialPage page={page} />
+      <section className="section">
+        <div className="shell information-copy">
+          <h2>Flying internationally with a dog</h2>
+          <p>Work through carrier fit, flight costs, documentation and arrival logistics before you book.</p>
+          <ul>
+            {dogFlightGuides.map(({ slug, title }) => (
+              <li key={slug}><Link href={`/global-travel/${slug}`}>{title}</Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <section className="section editorial">
         <div className="shell">
           <p className="eyebrow">Global relocation centre</p>
