@@ -62,7 +62,8 @@ export default function Page() {
           <ul>
             <li><Link href="/guides/questions-to-ask-before-adopting-a-dog">Questions to ask before adopting a dog</Link></li>
             <li><Link href="/guides/first-week-with-a-rescue-dog">Plan your first week with a rescue dog</Link></li>
-            <li><Link href="/lab/global-dog-cost-calculator">Estimate your ongoing dog ownership costs</Link></li>
+            <li><Link href="/downloads/dog-cost-planning-workbook">Use the fillable dog cost workbook</Link></li>
+            <li><Link href="/downloads/puppy-first-month-planner">Plan the first month with a puppy</Link></li>
             <li><Link href="/global-travel/dog-passport-planner">Organise travel in the Dog Passport Planner</Link></li>
             <li><Link href="/guides/dog-sitter-instructions-template">Create a care sheet for your dog sitter</Link></li>
           </ul>

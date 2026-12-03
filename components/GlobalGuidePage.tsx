@@ -23,6 +23,7 @@ function PracticalGuide({ guide }: { guide: GlobalGuide }) {
           <section className={styles.sitter}>
             <h2>Build your dog’s care sheet</h2>
             <DogSitterInstructions />
+            <p><Link href="/downloads/dog-sitter-care-sheet">Download the fillable dog sitter care sheet PDF</Link>.</p>
           </section>
         )}
         <div className={styles.content}>
