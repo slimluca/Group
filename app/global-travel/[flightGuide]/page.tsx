@@ -9,9 +9,14 @@ import "./flight-guide.css";
 
 type Props = { params: Promise<{ flightGuide: string }> };
 const base = "global-travel";
-const imagePath = (slug: string) => `/images/dog-flight-guides/${slug}.webp`;
+const imageDirectory = "/images/dog-flight-guides";
+const imagePath = (slug: string) => `${imageDirectory}/${slug}.webp`;
 const detailPath = (slug: string) => imagePath(`${slug}-detail`);
 const relatedSlugs: Record<string, string[]> = {
+  "airline-pet-reservation-checklist": ["flying-with-a-dog-in-cabin", "connecting-flight-with-a-dog", "flying-with-a-large-dog"],
+  "ferry-vs-leshuttle-with-a-dog": ["taking-a-dog-to-france-from-uk", "taking-dog-on-ferry", "taking-a-dog-to-spain-from-uk"],
+  "collecting-a-dog-from-airport-cargo": ["first-48-hours-after-moving-abroad-with-a-dog", "pet-cargo-vs-checked-baggage", "flying-with-a-large-dog"],
+  "flying-with-a-large-dog": ["airline-dog-crate-size-calculator", "pet-cargo-vs-checked-baggage", "collecting-a-dog-from-airport-cargo"],
   "taking-a-dog-to-spain-from-uk": ["taking-a-dog-to-france-from-uk", "taking-dog-on-ferry", "taking-a-dog-on-trains-in-europe"],
   "bringing-a-dog-to-usa-from-canada": ["bringing-a-dog-to-canada-from-usa", "returning-home-with-dog-after-international-travel", "dog-travel-health-certificate"],
   "bringing-a-dog-to-canada-from-usa": ["bringing-a-dog-to-usa-from-canada", "returning-home-with-dog-after-international-travel", "packing-list-flying-with-dog"],
@@ -111,6 +116,9 @@ export default async function Page({ params }: Props) {
               {relatedTo(guide.slug).map(({ slug, title }) => (
                 <li key={slug}><Link href={`/${base}/${slug}`}>{title}</Link></li>
               ))}
+              {guide.slug === "dog-travel-health-certificate" && (
+                <li><Link href="/global-travel/dog-travel-document-date-calculator">Calculate a certificate planning window</Link></li>
+              )}
               {(mode === "cost" || guide.slug === "pet-cargo-vs-checked-baggage") && (
                 <li><Link href="/global-travel/pet-transport-quote-comparison">Compare pet transport quotes</Link></li>
               )}

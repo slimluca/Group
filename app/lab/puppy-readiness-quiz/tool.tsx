@@ -90,7 +90,9 @@ export default function PuppyReadinessQuiz() {
             <h2>{result.band}</h2>
             <div
               className="progress-track"
-              aria-label={`Readiness ${percent}%`}
+              role="progressbar"
+              aria-label="Readiness"
+              aria-valuenow={percent}
             >
               <span
                 className="progress-fill"

@@ -21,7 +21,7 @@ export function WorldDogStoryPage({ story }: { story: WorldDogStory }) {
         </div>
       </section>
 
-      <main>
+      <>
         <section className="section world-story-intro">
           <div className="shell world-story-intro-grid">
             <div className="editorial-copy">
@@ -65,7 +65,7 @@ export function WorldDogStoryPage({ story }: { story: WorldDogStory }) {
             <aside><p className="eyebrow">Sources used for orientation</p><ol>{story.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ol></aside>
           </div>
         </section>
-      </main>
+      </>
     </>
   );
 }

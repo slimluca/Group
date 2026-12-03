@@ -20,7 +20,7 @@ export default function Page() {
         <span className="template-hero-overlay" aria-hidden="true" />
         <div className="shell"><IndexNav/><div className="page-hero-copy template-hero-copy"><p className="eyebrow">Evidence behind the comparison</p><h1>Global Dog Ownership Index Source Library</h1><p className="lead">Explore the authorities, regulators, operators and professional evidence used for the founding five-country release.</p><div className="hero-actions"><a className="button" href="#source-library">Explore sources</a><a className="button secondary" href="/world-atlas/global-dog-ownership-index/methodology">Read the methodology</a></div></div></div>
       </section>
-      <main>
+      <>
         <section className="section">
           <div className="shell index-reading" id="source-library">
             <IndexNotice />
@@ -36,7 +36,7 @@ export default function Page() {
             <Correction />
           </div>
         </section>
-      </main>
+      </>
     </>
   );
 }

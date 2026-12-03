@@ -105,7 +105,7 @@ export default function Page() {
         <span className="template-hero-overlay" aria-hidden="true" />
         <div className="shell"><IndexNav/><div className="page-hero-copy template-hero-copy"><p className="eyebrow">Global dog ownership research</p><h1>Global Dog Ownership Index</h1><p className="lead">Compare the practical conditions that shape dog ownership across researched countries. Every profile separates source-backed evidence from Dog Haven Group editorial assessment and shows where national comparisons remain limited.</p><div className="hero-actions"><Link className="button" href={`${INDEX_BASE}/compare`}>Compare countries</Link><Link className="button secondary" href={`${INDEX_BASE}/methodology`}>Read the methodology</Link></div></div></div>
       </section>
-      <main>
+      <>
         <section className="section">
           <div className="shell index-reading">
             <IndexNotice />
@@ -212,7 +212,7 @@ export default function Page() {
             <Correction />
           </div>
         </section>
-      </main>
+      </>
     </>
   );
 }

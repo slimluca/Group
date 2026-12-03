@@ -201,3 +201,24 @@
   .world-story-sources aside { border-top: 1px solid rgba(142,99,52,.35); border-left: 0; }
   .world-stories-grid { grid-template-columns: 1fr; }
 }
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border: 2px solid #765719;
+  background: #fff8eb;
+  color: #281e10;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus { transform: none; }
+#main-content { scroll-margin-top: 6rem; }
+
+main .owner-guidance-section a { color: #f0c968 !important; }
+
+@media (max-width: 900px) {
+  .mobile-panel.open { max-height: calc(100dvh - 72px); overflow-y: auto; }
+}

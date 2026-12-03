@@ -230,7 +230,9 @@ export default function BreedFitQuiz() {
             <h2>{result.title}</h2>
             <div
               className="progress-track"
-              aria-label={`Quiz progress ${result.progress}%`}
+              role="progressbar"
+              aria-label="Quiz progress"
+              aria-valuenow={result.progress}
             >
               <span
                 className="progress-fill"

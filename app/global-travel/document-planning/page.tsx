@@ -55,7 +55,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <main>
+      <>
         <section className="section editorial">
           <div className="shell">
             <DocumentPlanningTool />
@@ -80,7 +80,7 @@ export default function Page() {
             </p>
           </div>
         </section>
-      </main>
+      </>
     </>
   );
 }

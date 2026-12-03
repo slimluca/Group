@@ -157,7 +157,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <main>
+      <>
         <section className="section editorial">
           <div className="shell relocation-layout">
             <div className="editorial-reading">
@@ -217,7 +217,7 @@ export default function Page() {
             </div>
           </div>
         </section>
-      </main>
+      </>
     </>
   );
 }

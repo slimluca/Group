@@ -18,6 +18,7 @@ export default function Page() {
           <p><Link href="/global-travel/route-guides">Find dog travel guides by departure country and destination</Link>.</p>
           <p><Link href="/global-travel/pet-transport-quote-comparison">Compare pet transport quotes side by side</Link> to see which services are included.</p>
           <p>Prefer to print your plans? Download the <Link href="/downloads/international-dog-travel-planner">international dog travel planner PDF</Link> or <Link href="/downloads/moving-abroad-with-a-dog-checklist">dog relocation checklist</Link>.</p>
+          <p><Link href="/global-travel/dog-travel-document-date-calculator">Calculate a dog travel document date window</Link> using the calendar-day limits from your route’s official guidance.</p>
           <h3>Before you book</h3>
           <ul>
             {dogFlightGuides.filter(({ checklist }) => !checklist).map(({ slug, title }) => (

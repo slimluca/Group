@@ -35,8 +35,7 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="eyebrow">Global home of the Dog Haven network</p>
             <h1>
-              Premium dog ownership intelligence for a world that moves with
-              dogs.
+              Dog ownership guides and international travel planning
             </h1>
             <p className="lead">
               Dog Haven Group brings global ownership research, international
@@ -261,35 +260,24 @@ export default function HomePage() {
         <div className="shell">
           <div className="split">
             <div>
-              <p className="eyebrow">Platform pathways</p>
-              <h2>Start with the decision you are actually making.</h2>
+              <h2>Plan life with your dog</h2>
               <p>
-                Dog Haven Group is built around connected decisions, not
-                isolated articles. A first-time owner may begin in{" "}
-                <Link href="/academy">Academy</Link>, test assumptions in the{" "}
-                <Link href="/lab">Lab</Link>, download a planning guide, then
-                compare country conditions in the{" "}
-                <Link href="/world-atlas">World Atlas</Link>. A family moving
-                abroad may begin in{" "}
-                <Link href="/global-travel">Global Travel</Link>, use the
-                checklist tool, and then choose the right local country gateway.
+                If you’re choosing a dog, start with the <Link href="/lab/breed-fit-quiz">breed fit quiz</Link> and
+                the <Link href="/guides/questions-to-ask-before-adopting-a-dog">questions to ask a dog shelter</Link>.
+                Once you have a collection date, follow the <Link href="/guides/first-week-with-a-rescue-dog">first-week rescue dog guide</Link>
+                to share the routine with everyone at home.
               </p>
               <p>
-                The site should feel like a global ownership system: editorial
-                guidance, structured tools, printable resources, and country
-                context all supporting one another.
+                When travelling abroad, find <Link href="/global-travel/route-guides">dog travel guides by country</Link>,
+                check <Link href="/world-atlas/dog-friendly-cities">dog-friendly cities and local transport</Link>,
+                and <Link href="/global-travel/pet-transport-quote-comparison">compare pet transport quotes</Link> before you book.
               </p>
             </div>
             <div className="resource-panel">
-              <span className="status-pill available">New download</span>
-              <h3>The Dog Haven Group Global Dog Owner Starter Guide</h3>
-              <p>
-                A branded PDF for lifestyle fit, budgets, puppy preparation,
-                travel, relocation, safety, and country-network next steps.
-              </p>
-              <Link href="/downloads/global-dog-owner-starter-guide">
-                Open the guide
-              </Link>
+              <h3>Free dog owner guide and printable worksheets</h3>
+              <p>Download the 22-page starter guide or choose a fillable worksheet for dog sitting, puppy care, budgeting or moving abroad.</p>
+              <p><Link href="/downloads/global-dog-owner-starter-guide">Download the free dog owner guide PDF</Link></p>
+              <Link href="/downloads">Browse free dog care and travel PDFs</Link>
             </div>
           </div>
         </div>

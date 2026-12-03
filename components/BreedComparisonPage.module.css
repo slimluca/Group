@@ -29,3 +29,8 @@
 .endInner { max-width: 880px; }
 .end h2 { max-width: 760px; margin-left: auto; margin-right: auto; }
 @media (max-width: 760px) { .hero { min-height: 700px; } .heroInner { padding: 7rem 0 3.5rem; } .introGrid, .sectionGrid { grid-template-columns: 1fr; gap: 1.6rem; } .secondaryImage { max-height: 300px; } .overview { grid-template-columns: 1fr; } .number { padding-top: 0; } }
+
+.intro :global(.eyebrow),
+.tableSection :global(.eyebrow) { color: #72501c; }
+.tableSection h2 { color: #251e16; }
+.tableWrap:focus-visible { outline: 2px solid #72501c; outline-offset: 3px; }

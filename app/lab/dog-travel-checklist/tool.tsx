@@ -149,7 +149,9 @@ export default function DogTravelChecklist() {
             </h2>
             <div
               className="progress-track"
-              aria-label={`Checklist progress ${percent}%`}
+              role="progressbar"
+              aria-label="Checklist progress"
+              aria-valuenow={percent}
             >
               <span
                 className="progress-fill"

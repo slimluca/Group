@@ -655,8 +655,8 @@ body {
   overflow-x: hidden;
 }
 
-body.menu-open {
-  overflow: hidden;
+@media (max-width: 900px) {
+  body.menu-open { overflow: hidden; }
 }
 
 a {
@@ -2159,7 +2159,7 @@ textarea {
   --editorial-ivory: #f5efdf;
   --editorial-paper: #fbf7ed;
   --editorial-sand: #e9dec8;
-  --editorial-gold: #a77d2f;
+  --editorial-gold: #765719;
   --display-size: clamp(2.65rem, 4.2vw, 4.15rem);
 }
 
@@ -2237,7 +2237,7 @@ textarea {
 .home-hero ~ .section .eyebrow,
 .page-hero.template-hero ~ .section .eyebrow,
 .academy-guide-section .eyebrow { color: var(--editorial-gold); }
-.home-hero ~ .section a:not(.button):not(.country-card):not(.home-story-card),
+.home-hero ~ .section:not(.owner-guidance-section) a:not(.button):not(.country-card):not(.home-story-card),
 .page-hero.template-hero ~ .section a:not(.button) { color: #815e20; }
 .home-hero ~ .section::before,
 .page-hero.template-hero ~ .section::before,
@@ -2400,7 +2400,7 @@ textarea {
   color: #4b4e47;
 }
 
-.home-hero ~ .section a:not(.button):not(.country-card):not(.home-story-card),
+.home-hero ~ .section:not(.owner-guidance-section) a:not(.button):not(.country-card):not(.home-story-card),
 .page-hero.template-hero ~ .section a:not(.button),
 .editorial-reading a:not(.button),
 .index-reading a:not(.button),
@@ -2877,7 +2877,7 @@ main li::marker { color: var(--gold); }
 }
 
 .page-hero.template-hero ~ .section a:not(.button),
-.home-hero ~ .section a:not(.button) {
+.home-hero ~ .section:not(.owner-guidance-section) a:not(.button) {
   color: #765719 !important;
 }
 

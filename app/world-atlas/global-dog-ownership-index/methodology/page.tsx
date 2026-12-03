@@ -21,7 +21,7 @@ export default function Page() {
         <span className="template-hero-overlay" aria-hidden="true" />
         <div className="shell"><IndexNav/><div className="page-hero-copy template-hero-copy"><p className="eyebrow">Published scoring and evidence rules</p><h1>How the Global Dog Ownership Index Works</h1><p className="lead">The methodology makes editorial judgement visible, preserves uncertainty and prevents incomplete evidence from becoming a confident-looking national verdict.</p><div className="hero-actions"><a className="button" href="#methodology-content">Read the framework</a><a className="button secondary" href="/world-atlas/global-dog-ownership-index/compare">Compare countries</a></div></div></div>
       </section>
-      <main>
+      <>
         <section className="section">
           <div className="shell index-reading methodology" id="methodology-content">
             <IndexNotice />
@@ -164,7 +164,7 @@ export default function Page() {
             <Correction />
           </div>
         </section>
-      </main>
+      </>
     </>
   );
 }

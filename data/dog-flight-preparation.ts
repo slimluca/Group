@@ -1,8 +1,11 @@
+import { dogDepartureGuides } from "./dog-departure-guides";
+
 const iata = { label: "IATA traveller’s pet guidance", url: "https://www.iata.org/pets/" };
 const gbRoutes = { label: "GOV.UK approved pet travel routes", url: "https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets" };
 const eu = { label: "European Commission pet movement guidance", url: "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/travelling-pet-within-eu_en" };
 
 export const dogFlightPreparation = [
+  ...dogDepartureGuides,
   {
     slug: "crate-training-dog-for-flight",
     title: "How to Crate Train a Dog for a Flight",

@@ -221,7 +221,9 @@ export default function CostCalculator() {
             </div>
             <div
               className="progress-track"
-              aria-label={`Planning pressure ${result.pressureProgress}%`}
+              role="progressbar"
+              aria-label="Planning pressure"
+              aria-valuenow={result.pressureProgress}
             >
               <span
                 className="progress-fill"

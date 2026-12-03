@@ -43,7 +43,7 @@ export function CountryProfile({ country }: { country: IndexCountry }) {
           </div>
         </div>
       </section>
-      <main>
+      <>
         <section className="section">
           <div className="shell index-reading">
             <IndexNotice />
@@ -209,7 +209,7 @@ export function CountryProfile({ country }: { country: IndexCountry }) {
             <Correction />
           </div>
         </section>
-      </main>
+      </>
     </>
   );
 }
