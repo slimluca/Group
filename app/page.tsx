@@ -84,7 +84,7 @@ export default function HomePage() {
               <span className="pathway-card-content">
                 <span className="pathway-number">02</span>
                 <strong>Plan a journey</strong>
-                <span>Prepare travel, documents and relocation with care.</span>
+                <span>Find route guides, flight calculators and help with travel documents.</span>
                 <span className="pathway-arrow" aria-hidden="true">→</span>
               </span>
             </Link>

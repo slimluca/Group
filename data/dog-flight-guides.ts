@@ -1,3 +1,4 @@
+import { dogRouteGuides } from "./dog-route-guides";
 import { dogFlightPreparation } from "./dog-flight-preparation";
 
 const iata = { label: "IATA traveller’s pet guidance", url: "https://www.iata.org/pets/" };
@@ -17,6 +18,7 @@ type DogFlightGuide = {
 
 export const dogFlightGuides: DogFlightGuide[] = [
   ...dogFlightPreparation,
+  ...dogRouteGuides,
   {
     slug: "airline-dog-crate-size-calculator",
     title: "Airline Dog Crate Size Calculator",

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EditorialPage } from "@/components/EditorialPage";
+import { dogRouteGuides } from "@/data/dog-route-guides";
 import { dogFlightGuides } from "@/data/dog-flight-guides";
 import { pages } from "@/data/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -14,6 +15,7 @@ export default function Page() {
         <div className="shell information-copy">
           <h2>Flying or taking a ferry with a dog</h2>
           <p>Work through carrier fit, flight costs, documentation and arrival logistics before you book.</p>
+          <p><Link href="/global-travel/route-guides">Find dog travel guides by departure country and destination</Link>.</p>
           <h3>Before you book</h3>
           <ul>
             {dogFlightGuides.filter(({ checklist }) => !checklist).map(({ slug, title }) => (
@@ -22,7 +24,7 @@ export default function Page() {
           </ul>
           <h3>Preparing for the journey</h3>
           <ul>
-            {dogFlightGuides.filter(({ checklist }) => checklist).map(({ slug, title }) => (
+            {dogFlightGuides.filter(({ checklist, slug }) => checklist && !dogRouteGuides.some((route) => route.slug === slug)).map(({ slug, title }) => (
               <li key={slug}><Link href={`/global-travel/${slug}`}>{title}</Link></li>
             ))}
           </ul>
