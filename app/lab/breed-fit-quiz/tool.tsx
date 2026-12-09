@@ -172,22 +172,11 @@ export default function BreedFitQuiz() {
     }
     const answered = values.length;
     const progress = Math.round((answered / questions.length) * 100);
-    const suitability = Math.min(
-      96,
-      Math.max(
-        48,
-        52 +
-          answered * 8 +
-          (values.includes("Some experience") ? 4 : 0) +
-          (values.includes("Confident experienced owner") ? 8 : 0),
-      ),
-    );
     return {
       title,
       reason,
       answered,
       progress,
-      suitability,
       notes: categoryNotes[title],
     };
   }, [answers]);
@@ -225,13 +214,20 @@ export default function BreedFitQuiz() {
             ))}
           </div>
           <div className="panel">
-            <p className="eyebrow">Result summary</p>
-            <div className="score">{result.suitability}%</div>
-            <h2>{result.title}</h2>
+            <p className="eyebrow">
+              {result.answered === questions.length ? "Lifestyle guidance" : "Quiz progress"}
+            </p>
+            <h2>
+              {result.answered === questions.length
+                ? result.title
+                : `Complete all ${questions.length} questions`}
+            </h2>
             <div
               className="progress-track"
               role="progressbar"
               aria-label="Quiz progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
               aria-valuenow={result.progress}
             >
               <span
@@ -251,8 +247,16 @@ export default function BreedFitQuiz() {
                 <span>Quiz progress</span>
               </div>
             </div>
-            <p>{result.reason}</p>
-            <h3>Strengths</h3>
+            {result.answered < questions.length ? (
+              <p>
+                {result.answered === 0
+                  ? "Choose an answer for each question to receive your lifestyle research prompt. This quiz does not score your suitability for dog ownership."
+                  : `${questions.length - result.answered} questions remain. Your answers are saved while you finish.`}
+              </p>
+            ) : (
+              <>
+                <p>{result.reason}</p>
+                <h3>Strengths</h3>
             <ul className="result-list">
               {result.notes.strengths.map((item) => (
                 <li key={item}>{item}</li>
@@ -264,6 +268,8 @@ export default function BreedFitQuiz() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            </>
+            )}
             <p>
               Next, read the{" "}
               <Link href="/academy/first-time-dog-owner-guide">
