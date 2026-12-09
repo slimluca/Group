@@ -19,7 +19,7 @@ export default function Page() {
       <section className="page-hero template-hero template-hero-index">
         <Image className="template-hero-image" src="/images/doghavengroup/visuals/world-atlas-premium-map-v2.webp" alt="A refined global dog ownership atlas planning scene with maps and research notes" fill priority sizes="100vw" />
         <span className="template-hero-overlay" aria-hidden="true" />
-        <div className="shell"><IndexNav/><div className="page-hero-copy template-hero-copy"><p className="eyebrow">Published scoring and evidence rules</p><h1>How the Global Dog Ownership Index Works</h1><p className="lead">The methodology makes editorial judgement visible, preserves uncertainty and prevents incomplete evidence from becoming a confident-looking national verdict.</p><div className="hero-actions"><a className="button" href="#methodology-content">Read the framework</a><a className="button secondary" href="/world-atlas/global-dog-ownership-index/compare">Compare countries</a></div></div></div>
+        <div className="shell"><IndexNav/><div className="page-hero-copy template-hero-copy"><p className="eyebrow">Published scoring and evidence rules</p><h1>How the Global Dog Ownership Index Works</h1><p className="lead">The methodology makes editorial judgement visible, preserves uncertainty and prevents incomplete evidence from becoming a confident-looking national verdict.</p><div className="hero-actions"><a className="button" href="#methodology-content">Read the framework</a><Link className="button secondary" href="/world-atlas/global-dog-ownership-index/compare">Compare countries</Link></div></div></div>
       </section>
       <>
         <section className="section">

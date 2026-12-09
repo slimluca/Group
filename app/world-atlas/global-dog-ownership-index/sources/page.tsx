@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { SourceLibraryClient } from "@/components/global-index/SourceLibraryClient";
 import {
   Correction,
@@ -18,7 +19,7 @@ export default function Page() {
       <section className="page-hero template-hero template-hero-index">
         <Image className="template-hero-image" src="/images/doghavengroup/visuals/country-comparison-golden-retriever.webp" alt="A Golden Retriever beside a source research and country comparison desk" fill priority sizes="100vw" />
         <span className="template-hero-overlay" aria-hidden="true" />
-        <div className="shell"><IndexNav/><div className="page-hero-copy template-hero-copy"><p className="eyebrow">Evidence behind the comparison</p><h1>Global Dog Ownership Index Source Library</h1><p className="lead">Explore the authorities, regulators, operators and professional evidence used for the founding five-country release.</p><div className="hero-actions"><a className="button" href="#source-library">Explore sources</a><a className="button secondary" href="/world-atlas/global-dog-ownership-index/methodology">Read the methodology</a></div></div></div>
+        <div className="shell"><IndexNav/><div className="page-hero-copy template-hero-copy"><p className="eyebrow">Evidence behind the comparison</p><h1>Global Dog Ownership Index Source Library</h1><p className="lead">Explore the authorities, regulators, operators and professional evidence used for the founding five-country release.</p><div className="hero-actions"><a className="button" href="#source-library">Explore sources</a><Link className="button secondary" href="/world-atlas/global-dog-ownership-index/methodology">Read the methodology</Link></div></div></div>
       </section>
       <>
         <section className="section">
