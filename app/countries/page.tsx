@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { EditorialPage } from "@/components/EditorialPage";
-import { countries, futureCountries, pages } from "@/data/content";
+import { countries, pages } from "@/data/content";
 import { pageMetadata } from "@/lib/metadata";
+import { internationalCountryGuides } from "@/data/international-country-guides";
 
 const page = pages.countries;
 export const metadata = pageMetadata(page.title, page.description, page.slug);
@@ -9,8 +10,8 @@ export default function Page() {
   return (
     <>
       <EditorialPage page={page} />
-      <section className="section editorial"><div className="shell"><h2>Live country gateways</h2><div className="grid">{countries.map((country) => <Link className="country-card" href={country.href} key={country.href}><h3>{country.name}</h3><p>{country.summary}</p></Link>)}</div></div></section>
-      <section className="section"><div className="shell editorial-reading"><h2>How future country expansion is evaluated</h2><p className="lead">The United Kingdom, Australia, Canada, New Zealand, Ireland, Germany, France, and Spain are potential network markets, not empty destinations waiting for generic pages.</p><p>A country site should launch only when it can explain local ownership conditions with care: housing and rental realities, regional climate, public-space expectations, transport, veterinary access, everyday cost pressure, travel connections, and the legal or administrative topics that require current official sources. That work also needs local editorial judgement so advice is not copied from another country and relabelled.</p><p>Until those standards can be met, readers can compare broader conditions through the <Link href="/world-atlas">World Atlas</Link>, prepare cross-border questions in <Link href="/global-travel">Global Travel</Link>, and use the existing gateways for <Link href="/south-africa">South Africa</Link>, <Link href="/united-states">the United States</Link>, and <Link href="/italy">Italy</Link>.</p><p className="muted-note">Markets under consideration: {futureCountries.join(", ")}.</p></div></section>
+      <section className="section editorial"><div className="shell"><h2>Country guides in Dog Haven Group</h2><p className="lead">The United States and Italy libraries now live here, alongside practical guides for other countries. Each guide is a starting point: housing, local rules and transport must be checked for the exact address and route.</p><div className="grid">{countries.map((country) => <Link className="country-card" href={country.href} key={country.href}><h3>{country.name}</h3><p>{country.summary}</p></Link>)}{internationalCountryGuides.map((country) => <Link className="country-card" href={`/countries/${country.slug}`} key={country.slug}><h3>Dog ownership in {country.name}</h3><p>{country.description}</p></Link>)}</div></div></section>
+      <section className="section"><div className="shell editorial-reading"><h2>How country guidance is maintained</h2><p className="lead">A country page should explain local variation and point readers to current official authorities for information that can change.</p><p>Dog Haven Group now has practical guides for South Africa, the United States, Italy, the United Kingdom, Australia, Canada, Germany and France. Each country requires its own treatment of housing, climate, public access, transport, veterinary planning, cost and travel. Country guides do not claim that one city, council or household represents everyone.</p><p>Use the <Link href="/world-atlas">World Atlas</Link> to compare broader ownership questions, <Link href="/global-travel">Global Travel</Link> to organise a move, and the <Link href="/academy">Academy</Link> for shared dog-care foundations. Check local government, property, carrier and veterinary sources before acting on changing rules.</p><p className="muted-note">Further countries will be added when useful, sourced guidance is ready.</p></div></section>
     </>
   );
 }

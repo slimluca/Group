@@ -25,24 +25,22 @@ export const countries = [
   {
     name: "Dog Haven USA",
     href: "/united-states",
-    external: "https://doghaven.us",
-    anchor: "visit the Dog Haven USA guide",
+    external: "",
+    anchor: "read the United States dog ownership guides",
     image: "/images/doghavengroup/countries/united-states-dog-ownership-network.svg",
     summary:
-      "A Dog Haven USA resource built for a large, varied ownership landscape, from apartment planning and family dogs to travel and cost awareness."
+      "Practical United States guidance on choosing a dog, housing and renting, first-year planning, training, health and safety, regional conditions, and federal travel requirements."
   },
   {
     name: "Dog Haven Italy",
     href: "/italy",
-    external: "https://doghaven.it",
-    anchor: "read the Dog Haven Italy resources",
+    external: "",
+    anchor: "read the Italy dog ownership guides",
     image: "/images/doghavengroup/countries/italy-dog-friendly-living.svg",
     summary:
-      "A local Dog Haven Italy site shaped around city living, travel, public space culture, and the practical realities of owning a dog in Italy."
+      "Italian dog ownership guidance covering breeds, adoption, puppies, health, nutrition, insurance, costs, regional and city living, rules to verify, and travel."
   }
 ];
-
-export const futureCountries = ["United Kingdom", "Australia", "Canada", "New Zealand", "Ireland", "Germany", "France", "Spain"];
 
 export const pages: Record<string, PageContent> = {
   "south-africa": {
@@ -74,54 +72,99 @@ export const pages: Record<string, PageContent> = {
   },
   "united-states": {
     slug: "united-states",
-    title: "Dog Haven USA | Global Country Gateway",
+    title: "Dog Ownership in the United States: Practical Guides | Dog Haven Group",
     description:
-      "A Dog Haven Group country gateway for the United States, explaining how the Dog Haven USA site supports local dog owners inside the global network.",
-    eyebrow: "Country gateway",
-    hero: "Dog Haven USA brings a major dog ownership market into the Dog Haven global planning network.",
+      "United States dog ownership guides for choosing a dog, renting, apartment routines, costs, training, health, safety, regional differences and international travel.",
+    eyebrow: "United States dog ownership guide",
+    hero: "Useful United States dog guidance, now organised in one place for owners, adopters and families planning a move.",
     heroImage: { src: "/images/doghavengroup/countries/united-states-dog-ownership-network.svg", alt: "A refined United States dog ownership network illustration with city and family planning cues." },
     sections: [
       {
-        title: "A large and varied ownership landscape",
+        title: "Start with the dog and the life you can actually provide",
         body: [
-          "The United States is not one simple dog ownership market. Climate, housing, city design, public-space access, transport choices, insurance habits, training culture, and family routines can vary dramatically from one state or city to another. Dog Haven Group treats the United States as an essential local pillar while keeping the global site focused on comparison, planning structure, and cross-border ownership intelligence.",
-          "For people preparing to own a dog in the United States, the Dog Haven USA site can explore practical everyday guidance. For people comparing the United States with Italy, South Africa, or a future Dog Haven country, the global site provides the broader lens through the <a href=\"/world-atlas/global-dog-ownership-index\">Global Dog Ownership Index framework</a> and the <a href=\"/academy/first-time-dog-owner-guide\">first-time owner guide</a>."
+          "The United States material has been brought into Dog Haven Group and reorganised around the questions owners ask before and after bringing a dog home. Start with the <a href=\"/academy/first-time-dog-owner-guide\">first-time owner guide</a>, then compare your week, housing, budget, activity level and support network before choosing a puppy or adult dog. A breed label cannot guarantee temperament, health or apartment suitability; meet the individual dog and ask responsible questions.",
+          "Plan the first year as well as adoption day. Food, an initial veterinary visit, preventive care, equipment, training, grooming and backup care arrive at different times. Keep a contingency for illness or schedule changes. The <a href=\"/lab/global-dog-cost-calculator\">global dog cost planner</a> helps organise categories, while local quotes are needed for real budgets."
         ],
         image: { src: "/images/doghavengroup/visuals/united-states-boston-terrier-rental.webp", alt: "A Boston Terrier and its owner arriving at a suburban rental home in the United States." },
-        links: [{ href: "https://doghaven.us", label: "Visit Dog Haven USA", text: "Open the Dog Haven USA website for country-specific material." }]
+        links: [
+          { href: "/academy/first-time-dog-owner-guide", label: "First dog guide", text: "Build a realistic first-month routine and support plan." },
+          { href: "/lab/breed-fit-quiz", label: "Breed fit quiz", text: "Compare household needs with everyday dog-care demands." },
+          { href: "/lab/global-dog-cost-calculator", label: "Cost planner", text: "Organise routine cost categories and contingency planning." }
+        ]
       },
       {
-        title: "How the gateway should be used",
+        title: "Housing, renters and apartment routines",
         body: [
-          "This gateway helps readers understand why a local United States resource exists, what questions belong on the local site and which questions are better handled at the group level. Local details belong on doghaven.us. Global comparison, travel planning and multi-country ownership decisions belong on DogHavenGroup.com.",
-          "If a reader is deciding whether a dog fits their lifestyle, they can start with the <a href=\"/lab/breed-fit-quiz\">Breed Fit Quiz</a>. If they are preparing for costs, the calculator provides planning ranges rather than official prices. If they are relocating, the <a href=\"/global-travel/moving-abroad-with-a-dog\">moving abroad guide</a> explains how to organise the process before checking official sources."
+          "For renters, confirm permission and any breed, size, insurance, deposit, shared-space or noise conditions in writing before committing. Rules can depend on state and local law, the lease, a building association and the property owner. Budget for pet fees only after checking what is lawful and actually stated in the agreement. Keep vaccination, identification and training records accessible.",
+          "A small home can work when the dog's needs and the household routine fit. Plan toilet breaks, enrichment, exercise, quiet time, elevator and hallway manners, and a midday care option where nobody can return home. A yard does not replace companionship or training. See the <a href=\"/academy/apartment-dog-ownership\">apartment dog ownership guide</a> and <a href=\"/global-travel/first-48-hours-after-moving-abroad-with-a-dog\">the first 48 hours after an international move</a>."
+        ]
+      },
+      {
+        title: "Training, health and safety across regions",
+        body: [
+          "Build training from short, consistent sessions: reward the behaviour you want, teach calm settling and safe handling, and add distractions gradually. Crate use should give a dog a comfortable retreat, not replace exercise, social contact or a suitable care plan. For persistent fear, aggression, pain or sudden behaviour changes, involve a qualified professional and a veterinarian.",
+          "Weather and hazards differ widely. Heat, storms, wildfire smoke, ice, wildlife, toxic substances and local disease risks can change by region and season. Ask a local veterinarian what prevention and emergency preparation suit the dog's age, health and location. The <a href=\"/academy/dog-safety\">dog safety guide</a> and <a href=\"/academy/dog-behavior-basics\">behaviour basics</a> give a starting framework, not a substitute for local medical advice."
+        ],
+        image: { src: "/images/doghavengroup/international/first-48-hours-abroad-with-dog.webp", alt: "A dog and its owner settling calmly into a new home, with essential supplies unpacked nearby." }
+      },
+      {
+        title: "Moving to or from the United States with a dog",
+        body: [
+          "International travel has separate checks for destination entry, US export or health certification, transit, airline or other carrier rules, and the return route. For entry to the United States, start with the current CDC dog import requirements. For export, consult USDA APHIS and the destination authority. Requirements can change and may depend on where the dog has been, its age, identification and vaccination history, and the route.",
+          "Do not book on an assumption that a general checklist is current approval. Confirm the exact route with the official authorities, an accredited veterinarian and the carrier before buying non-refundable travel. Use the <a href=\"/global-travel/moving-abroad-with-a-dog\">moving abroad guide</a>, <a href=\"/global-travel/dog-passport-planner\">document planner</a> and <a href=\"/global-travel/relocation-timeline\">relocation timeline</a> to coordinate questions and dates."
+        ],
+        links: [
+          { href: "https://www.cdc.gov/importation/dogs/index.html", label: "CDC dog import requirements", text: "Check current US federal entry requirements directly with CDC." },
+          { href: "https://www.aphis.usda.gov/pet-travel", label: "USDA APHIS pet travel", text: "Check official US export and health certificate guidance." }
         ]
       }
     ]
   },
   italy: {
     slug: "italy",
-    title: "Dog Haven Italy | Global Country Gateway",
+    title: "Dog Ownership in Italy: Complete Practical Guide | Dog Haven Group",
     description:
-      "A Dog Haven Group gateway for Italy, connecting Italian dog ownership resources with global travel, ownership planning, and future country comparison.",
-    eyebrow: "Country gateway",
-    hero: "Dog Haven Italy gives the network a local lens on city living, travel culture, and responsible dog ownership in Italy.",
+      "Italy dog ownership guides covering breeds, adoption, puppies, health, nutrition, costs, insurance, regional and city life, rules to check, and travel.",
+    eyebrow: "Italy dog ownership guide",
+    hero: "Practical Italy dog guidance collected in one place, from choosing and caring for a dog to navigating regional life and travel.",
     heroImage: { src: "/images/doghavengroup/countries/italy-dog-friendly-living.svg", alt: "A premium Italian dog ownership scene with city streets, travel notes, and family planning details." },
     sections: [
       {
-        title: "Italy in the Dog Haven network",
+        title: "Choosing, adopting and welcoming a dog",
         body: [
-          "Italy is a meaningful country gateway because dog ownership often intersects with compact city living, apartment routines, regional travel, public-space etiquette, and the practical work of planning around transport and accommodation. Dog Haven Italy can speak to those local realities while Dog Haven Group keeps the wider international structure coherent.",
-          "For readers comparing Italy with South Africa, the United States or a future Dog Haven country, this page provides context rather than pretending to be a complete local guide. Global readers can use the <a href=\"/global-travel/route-guides\">Route Guides hub</a>, <a href=\"/downloads\">Download Library</a> and <a href=\"/world-atlas/dog-ownership-costs-by-country\">costs by country guide</a> before moving into country-specific material."
+          "The Italian Dog Haven material has been consolidated here as an English-language country library. Its subjects include adoption, puppy readiness, breed choice, health, food, insurance, ownership costs, Italian regions and cities, everyday rules, and travel. Begin by matching the individual dog to time, housing, energy, grooming and veterinary needs. Do not choose by appearance or breed reputation alone.",
+          "Before adoption or purchase, ask for health and identity records, observe the dog in a suitable setting, and clarify support if the placement does not work. For puppies, prepare sleeping, feeding, safe transport and toilet routines in advance. The <a href=\"/academy/puppy-planning\">puppy planning guide</a>, <a href=\"/academy/first-time-dog-owner-guide\">first dog guide</a> and <a href=\"/lab/puppy-readiness-quiz\">readiness quiz</a> turn that decision into a practical checklist."
         ],
         image: { src: "/images/doghavengroup/visuals/italy-lagotto-train-platform.webp", alt: "A Lagotto Romagnolo waiting calmly with its owner at a regional railway platform in northern Italy." },
-        links: [{ href: "https://doghaven.it", label: "Read Dog Haven Italy resources", text: "Open the local Dog Haven Italy site for country-specific resources." }]
+        links: [
+          { href: "/academy/dog-nutrition-basics", label: "Nutrition basics", text: "Understand what to discuss when choosing food and feeding routines." },
+          { href: "/world-atlas/dog-ownership-costs-by-country", label: "Cost planning", text: "Compare cost categories and assumptions across countries." }
+        ]
       },
       {
-        title: "Local insight with global context",
+        title: "City, region, home and daily routines",
         body: [
-          "A global dog ownership platform should not erase local nuance. Italy may raise questions about urban walking routines, rentals, holiday travel, veterinary planning, and how a dog fits into a household that may move between cities or regions. Those are better served through a dedicated Italian site than by forcing every reader through a single global article.",
-          "Dog Haven Group supports that local work with shared planning tools, clear methodology and a consistent editorial standard across the network. Readers can move between the Italian site and group-level guidance without confusion about which source fits the question."
+          "Italy is not one uniform dog-owning environment. A dense historic centre, a smaller town, an island, a coastal area and a rural community bring different walking routes, shade, transport options, rental supply and access to veterinary care. Check the actual neighbourhood and housing arrangement rather than assuming national culture settles a local question.",
+          "For an apartment, agree where the dog rests, how it will manage stairs or lifts, how often it can go outside and how to reduce noise and heat stress. On arrival in a new city, map a quiet walking loop, a suitable exercise area, a regular veterinarian and an emergency clinic. Explore the <a href=\"/academy/apartment-dog-ownership\">apartment guide</a> and <a href=\"/world-atlas/dog-friendly-cities\">dog-friendly city planning</a>."
+        ]
+      },
+      {
+        title: "Health, food, costs and insurance",
+        body: [
+          "Routine care starts with an individual veterinary plan. Discuss preventive care, vaccination records, parasites, dental health, diet, weight and the dog's life stage with a veterinarian who knows the region and the animal. A sudden symptom, possible poisoning or breathing difficulty needs prompt veterinary attention. Online articles cannot diagnose the cause.",
+          "Build a budget from local quotes for food, routine veterinary care, preventive products, grooming, training, boarding and insurance. Premiums, exclusions, waiting periods and reimbursement rules vary by provider and dog. Treat the <a href=\"/lab/global-dog-cost-calculator\">cost calculator</a> as a planning aid, and read policy terms directly before relying on coverage. Browse the <a href=\"/academy/dog-nutrition-basics\">nutrition</a> and <a href=\"/academy/senior-dog-care\">senior dog care</a> guides for additional life-stage questions."
+        ],
+        image: { src: "/images/doghavengroup/international/renting-with-a-dog-abroad.webp", alt: "A dog relaxing in a rented apartment while its owner reviews the home and care checklist." }
+      },
+      {
+        title: "Rules, public transport and holidays",
+        body: [
+          "National, regional, municipal, property and operator rules are not interchangeable. Check the current conditions for the exact municipality, park, beach, accommodation and transport service. Rail and local services may set their own ticket, carrier, lead or muzzle conditions. Ask before purchase and keep the answer with the booking.",
+          "For a holiday, plan shade, water, rest, safe restraint in a vehicle, access to veterinary help and a realistic schedule. For travel across borders, confirm identification, rabies and certificate timing, route and transit requirements with official authorities and the carrier. The <a href=\"/global-travel/route-guides\">route guide hub</a> and <a href=\"/global-travel/dog-passport-planner\">document planner</a> help organise the checks without replacing them."
+        ],
+        links: [
+          { href: "https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_en.htm", label: "Your Europe: travelling with pets", text: "Check the EU's official pet travel guidance and current conditions." },
+          { href: "https://www.salute.gov.it/", label: "Italian Ministry of Health", text: "Use the current Italian government source for animal health and travel information." }
         ]
       }
     ]
@@ -572,19 +615,19 @@ export const pages: Record<string, PageContent> = {
   },
   countries: {
     slug: "countries",
-    title: "Dog Haven Country Network | Dog Haven Group",
+    title: "Dog Ownership Guides by Country | Dog Haven Group",
     description:
-      "Explore the Dog Haven country network for South Africa, the United States, Italy, and future country expansion connected to global dog ownership planning.",
-    eyebrow: "Country Network",
-    hero: "The country network lets each Dog Haven site serve its local audience while the group site keeps the global framework coherent.",
+      "Explore dog ownership guides for the United States, Italy, South Africa, the United Kingdom, Australia, Canada, Germany and France.",
+    eyebrow: "Dog ownership around the world",
+    hero: "Country-by-country dog guides bring local planning questions into one international library.",
     heroImage: { src: "/images/doghavengroup/countries/doghaven-country-network.svg", alt: "A premium country network map for Dog Haven sites and future expansion." },
     sections: [
       {
         title: "Local sites with a shared global standard",
         body: [
-          "Dog Haven Group is the parent platform, not a replacement for local country sites. South Africa, the United States, and Italy each deserve their own local editorial lens, while the group site handles global ownership intelligence, travel planning, tools, downloads, methodology, and the future country expansion structure.",
-          "A country gateway should help a reader decide where to continue. Local sites can address everyday housing, climate, services, public-space culture, costs, and region-specific ownership questions. Dog Haven Group provides the comparison, international travel, learning, and planning layer that connects those local realities without copying them.",
-          "New country sites should appear only when useful local content, contextual review, and a clear editorial purpose justify them. A country name alone is not enough reason to publish a page."
+          "Dog Haven Group now houses the consolidated United States and Italy guides, with South African resources and five additional international country guides connected through one country library. Readers can compare dog-care questions across borders and follow country-specific guidance without being sent to the former US or Italian domains.",
+      "The US library covers first-time ownership, breed and household fit, adoption and puppies, renter and apartment planning, first-year costs, training routines, feeding questions, safety and seasonal preparation, veterinary support, equipment decisions and international travel. The Italy library covers adoption, breed selection, puppies, health, nutrition, insurance, costs, regions and cities, rules to verify, transport and holidays. These topics are organised around useful decisions rather than imported as hundreds of near-duplicate sales pages.",
+      "The country network also includes the United Kingdom, Australia, Canada, Germany and France. Each country page identifies local variation and directs readers to current government, municipal, carrier, property or veterinary sources for details that can change."
         ],
         image: { src: "/images/doghavengroup/countries/future-country-expansion.svg", alt: "Future Dog Haven country expansion shown with planned markets across several regions." }
       }

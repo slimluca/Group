@@ -3,7 +3,7 @@ export const site = {
   url: "https://doghavengroup.com",
   email: "info@doghavengroup.com",
   description:
-    "Dog Haven Group brings global dog ownership research, travel planning, learning, tools and local Dog Haven country sites together in one practical place.",
+    "Dog Haven Group brings international dog ownership guides, travel planning, learning, tools and country research together in one practical place.",
   logoPath: "/brand/dog-haven-group-logo-512.png"
 };
 

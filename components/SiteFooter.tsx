@@ -25,9 +25,9 @@ const learnLinks = [
 ];
 
 const networkLinks = [
-  { href: "https://doghaven.co.za", label: "Dog Haven South Africa" },
-  { href: "https://doghaven.us", label: "Dog Haven USA" },
-  { href: "https://doghaven.it", label: "Dog Haven Italy" },
+  { href: "https://doghaven.co.za", label: "Dog Haven South Africa", external: true },
+  { href: "/united-states", label: "United States dog guides", external: false },
+  { href: "/italy", label: "Italy dog guides", external: false },
 ];
 
 const policyLinks = [
@@ -161,15 +161,10 @@ export function SiteFooter() {
             aria-labelledby="footer-network-heading"
           >
             <h2 id="footer-network-heading">Dog Haven Network</h2>
-            {networkLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {item.label}
-              </a>
+            {networkLinks.map((item) => item.external ? (
+              <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+            ) : (
+              <Link key={item.href} href={item.href}>{item.label}</Link>
             ))}
           </nav>
         </div>

@@ -110,14 +110,12 @@ export default function HomePage() {
         <div className="shell split">
           <div>
             <p className="eyebrow">Mother site architecture</p>
-            <h2>One global brand, separate local country purposes.</h2>
+            <h2>One global library for dog owners around the world.</h2>
             <p>
-              DogHavenGroup.com is not a copy of Dog Haven South Africa, Dog
-              Haven USA, or Dog Haven Italy. It exists above those local sites
-              as the global parent brand: a serious platform for country
-              comparison, travel planning, ownership education, structured
-              tools, editorial methodology, and branded resources for dog owners
-              whose decisions increasingly cross borders.
+              DogHavenGroup.com brings international dog information together
+              with country guides, travel planning, ownership education,
+              practical tools and clear source notes for people whose decisions
+              cross borders.
             </p>
             <p>
               Readers can use the{" "}
@@ -128,7 +126,8 @@ export default function HomePage() {
               <Link href="/lab">Dog Haven Group Lab</Link> for interactive
               planning, and the{" "}
               <Link href="/academy">Dog Haven Group Academy</Link> for long-form
-              learning before moving into a local country site.
+              learning. The United States and Italy libraries now live on this
+              site alongside South Africa and additional country guides.
             </p>
           </div>
           <figure className="homepage-media-frame">
@@ -146,11 +145,11 @@ export default function HomePage() {
       <section className="section">
         <div className="shell">
           <p className="eyebrow">Country showcase</p>
-          <h2>Dog Haven country gateways</h2>
+          <h2>Dog ownership guides by country</h2>
           <p className="lead">
-            Each gateway gives real global context before linking to the local
-            Dog Haven country site. The country sites remain separate websites
-            with their own local purpose.
+            Explore practical guides for dog owners across countries. The
+            United States and Italy libraries are consolidated on Dog Haven
+            Group, alongside global travel, care and planning resources.
           </p>
           <div
             className="country-strip"

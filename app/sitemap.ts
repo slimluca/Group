@@ -10,6 +10,7 @@ import { breedComparisons } from "@/data/breed-comparisons";
 import { dogFriendlyCities } from "@/data/dog-friendly-cities";
 import { downloadResources } from "@/data/download-resources";
 import { dogFlightGuides } from "@/data/dog-flight-guides";
+import { internationalCountryGuides } from "@/data/international-country-guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const imagesByPath = new Map<string, string[]>();
@@ -26,6 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const image = `${site.url}/images/dog-flight-guides/${slug}`;
     imagesByPath.set(`global-travel/${slug}`, detailAlt ? [`${image}.webp`, `${image}-detail.webp`] : [`${image}.webp`]);
   }
+  for (const guide of internationalCountryGuides) {
+    const images = [guide.hero, ...guide.sections.map((section) => section.image).filter((image) => image !== undefined)];
+    imagesByPath.set(`countries/${guide.slug}`, images.map(({ src }) => `${site.url}${src}`));
+  }
   imagesByPath.set("global-travel/pet-transport-quote-comparison", [
     `${site.url}/images/dog-flight-guides/pet-transport-quote-comparison.webp`,
   ]);
@@ -33,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     `${site.url}/images/dog-flight-guides/dog-travel-document-date-calculator.webp`,
   ]);
   const indexBase = "world-atlas/global-dog-ownership-index";
-  const staticPaths = ["", ...dogFlightGuides.map(({ slug }) => `global-travel/${slug}`), ...Object.values(pages).map((page) => page.slug), "dogweddingkit", "world-atlas/dogs-of-the-world", "world-atlas/dog-friendly-cities", ...dogFriendlyCities.map(({ slug }) => `world-atlas/dog-friendly-cities/${slug}`), ...worldDogStories.map((story) => `world-atlas/dogs-of-the-world/${story.slug}`), "guides", "guides/breed-comparisons", ...breedComparisons.map((comparison) => `guides/breed-comparisons/${comparison.slug}`), ...globalGuides.map((guide) => `guides/${guide.slug}`), `${indexBase}/compare`, `${indexBase}/methodology`, `${indexBase}/sources`, ...countriesAlphabetical.map((country) => `${indexBase}/${country.slug}`), "global-travel/dog-passport-planner", "global-travel/relocation", "global-travel/relocation-timeline", "global-travel/document-planning", "global-travel/pet-transport-quote-comparison", "global-travel/dog-travel-document-date-calculator", ...downloadResources.map(({ slug }) => slug.slice(1)), "lab/global-dog-cost-calculator", "lab/breed-fit-quiz", "lab/puppy-readiness-quiz", "lab/dog-travel-checklist", "lab/dog-age-calculator", "lab/dog-name-generator", ...academyTopics.map((topic) => `academy/${topic.slug}`), ...journalArticles.map((article) => `journal/${article.slug}`)];
+  const staticPaths = ["", ...internationalCountryGuides.map(({ slug }) => `countries/${slug}`), ...dogFlightGuides.map(({ slug }) => `global-travel/${slug}`), ...Object.values(pages).map((page) => page.slug), "dogweddingkit", "world-atlas/dogs-of-the-world", "world-atlas/dog-friendly-cities", ...dogFriendlyCities.map(({ slug }) => `world-atlas/dog-friendly-cities/${slug}`), ...worldDogStories.map((story) => `world-atlas/dogs-of-the-world/${story.slug}`), "guides", "guides/breed-comparisons", ...breedComparisons.map((comparison) => `guides/breed-comparisons/${comparison.slug}`), ...globalGuides.map((guide) => `guides/${guide.slug}`), `${indexBase}/compare`, `${indexBase}/methodology`, `${indexBase}/sources`, ...countriesAlphabetical.map((country) => `${indexBase}/${country.slug}`), "global-travel/dog-passport-planner", "global-travel/relocation", "global-travel/relocation-timeline", "global-travel/document-planning", "global-travel/pet-transport-quote-comparison", "global-travel/dog-travel-document-date-calculator", ...downloadResources.map(({ slug }) => slug.slice(1)), "lab/global-dog-cost-calculator", "lab/breed-fit-quiz", "lab/puppy-readiness-quiz", "lab/dog-travel-checklist", "lab/dog-age-calculator", "lab/dog-name-generator", ...academyTopics.map((topic) => `academy/${topic.slug}`), ...journalArticles.map((article) => `journal/${article.slug}`)];
   return [...new Set(staticPaths)].map((path) => ({
     url: `${site.url}${path ? `/${path}` : ""}`,
     images: imagesByPath.get(path),

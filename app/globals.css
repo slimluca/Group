@@ -1025,6 +1025,80 @@ h3 {
   max-width: none;
 }
 
+.country-guide-page h1 {
+  max-width: 1000px;
+  margin: 22px auto 18px;
+  text-align: center;
+  line-height: 1.08;
+}
+
+.country-guide-page > .shell > .lead {
+  max-width: 920px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.country-guide-page .editorial-hero-media,
+.country-guide-page .country-guide-image {
+  width: min(100%, 1120px);
+  margin: 30px auto 54px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  border-radius: 22px;
+  background: #15120d;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.24);
+}
+
+.country-guide-page .editorial-hero-media img,
+.country-guide-page .country-guide-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.country-guide-page .country-guide-content {
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+
+.country-guide-page .country-guide-section {
+  padding: 16px 0 28px;
+  border-bottom: 1px solid rgba(229, 201, 120, 0.16);
+}
+
+.country-guide-page .country-guide-section h2,
+.country-guide-page .country-guide-official h2,
+.country-guide-page .country-guide-fun h2 {
+  margin-bottom: 18px;
+}
+
+.country-guide-page .country-guide-official,
+.country-guide-page .country-guide-fun {
+  width: min(100%, 960px);
+  margin: 56px auto 0;
+}
+
+.country-guide-page .country-guide-official li {
+  margin: 14px 0;
+  line-height: 1.65;
+}
+
+.country-guide-page .country-guide-next {
+  width: min(100%, 960px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 48px auto 0;
+}
+
+@media (max-width: 640px) {
+  .country-guide-page .editorial-hero-media,
+  .country-guide-page .country-guide-image {
+    margin: 24px auto 36px;
+    border-radius: 14px;
+  }
+}
+
 .section,
 .section .shell,
 .split > *,
