@@ -11,7 +11,7 @@ export const metadata = pageMetadata(title, description, slug, {
   url: `https://doghavengroup.com${hero}`,
   width: 3840,
   height: 2160,
-  alt: "A dog and owner setting out on a UK rail trip, with luggage and a lead beside the station platform"
+  alt: "A small dog resting on a blanket beside its owner on a train, with green countryside visible through the window"
 });
 
 export default function UkDogFriendlyTrainBreaksPage() {
@@ -35,7 +35,7 @@ export default function UkDogFriendlyTrainBreaksPage() {
           <h1>Dog-Friendly UK Breaks by Train</h1>
           <p className="lead">A car-free break with a dog can work well when the whole journey fits together: the train, station access, the final leg, the accommodation rules and the walks you can reach on foot. This guide helps you check those details before you book. It does not list unverified hotels or promise that a particular route will suit every dog.</p>
           <figure className="editorial-hero-media">
-            <Image src={hero} alt="A dog and owner setting out on a UK rail trip, with luggage and a lead beside the station platform" width={3840} height={2160} priority sizes="(max-width: 900px) 100vw, 1120px" />
+            <Image src={hero} alt="A small dog resting on a blanket beside its owner on a train, with green countryside visible through the window" width={3840} height={2160} priority sizes="(max-width: 900px) 100vw, 1120px" />
           </figure>
           <div className="country-guide-content">
             <section className="editorial-reading">
@@ -87,7 +87,7 @@ export default function UkDogFriendlyTrainBreaksPage() {
               <ul>
                 <li><a href="https://www.nationalrail.co.uk/on-the-train/train-travel-with-pets/" target="_blank" rel="noopener noreferrer">National Rail: train travel with pets</a> — general guidance for taking pets on trains.</li>
                 <li><a href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener noreferrer">National Rail</a> — check journey planning and links to train companies.</li>
-                <li><a href="https://www.gov.uk/bringing-food-animals-plants-into-uk" target="_blank" rel="noopener noreferrer">GOV.UK pet travel rules</a> — relevant if your trip crosses an international border; Great Britain and Northern Ireland arrangements can differ.</li>
+                <li><a href="https://www.gov.uk/bring-pet-to-great-britain" target="_blank" rel="noopener noreferrer">GOV.UK pet travel rules</a> — relevant if your trip crosses an international border; Great Britain and Northern Ireland arrangements can differ.</li>
               </ul>
               <p><strong>Reviewed:</strong> 9 December 2026. This is a planning guide, not live timetable data, a booking service or veterinary advice. Operator policies, accessibility, local restrictions and property terms can change; check them again before departure.</p>
             </section>
