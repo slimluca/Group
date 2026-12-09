@@ -66,6 +66,7 @@ export default async function CountryGuidePage({ params }: { params: Promise<{ c
           </section>
           <nav className="country-guide-next" aria-label="More dog ownership planning">
             <Link href="/world-atlas">Compare countries in the World Atlas</Link>
+            {guide.slug === "united-kingdom" && <Link href="/uk-dog-friendly-train-breaks">Plan a dog-friendly UK break by train</Link>}
             <Link href="/global-travel">Plan international dog travel</Link>
             <Link href="/academy">Explore the Dog Haven Academy</Link>
           </nav>
